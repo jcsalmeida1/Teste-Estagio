@@ -1,0 +1,73 @@
+================================================================================
+RELATÓRIO DE JOIN - CONSOLIDADO vs CADASTRO DE OPERADORAS
+================================================================================
+
+Data/Hora: 29/01/2026 09:37:53
+
+--------------------------------------------------------------------------------
+RESUMO
+--------------------------------------------------------------------------------
+Registros no consolidado: 5028
+CNPJs únicos no consolidado: 760
+Total de CNPJs no cadastro: 1110
+CNPJs com duplicata no cadastro: 0
+
+RESULTADOS DO JOIN
+  ✓ Matches perfeitos: 0 (0.00%)
+  ⚠ Matches com duplicata: 0 (0.00%)
+  ✗ Sem match no cadastro: 5028 (100.00%)
+
+--------------------------------------------------------------------------------
+CNPJs DO CONSOLIDADO SEM MATCH NO CADASTRO
+--------------------------------------------------------------------------------
+Total: 760 CNPJs únicos
+Registros: 5028 linhas
+
+Primeiros 10 CNPJs:
+  • 300136 (9 registros)
+  • 300713 (8 registros)
+  • 300730 (6 registros)
+  • 300870 (4 registros)
+  • 301060 (7 registros)
+  • 301124 (7 registros)
+  • 301574 (8 registros)
+  • 301728 (9 registros)
+  • 301744 (7 registros)
+  • 301949 (7 registros)
+
+--------------------------------------------------------------------------------
+CNPJs DO CADASTRO QUE NÃO APARECEM NO CONSOLIDADO
+--------------------------------------------------------------------------------
+Total: 1110 CNPJs
+
+Primeiros 10 CNPJs:
+  • 00006037000127 - UNIMED DE TATUI - COOPERATIVA DE TRABALHO MÉDICO
+  • 00012698000165 - UNIMED DE PENAPOLIS - COOPERATIVA DE TRABALHO MEDICO
+  • 00014922000158 - UNIODONTO DE AVARE COOPERATIVA ODONTOLÓGICA
+  • 00022130000125 - UNIODONTO DE CACAPAVA COOPERATIVA ODONTOLOGICA
+  • 00034259000153 - ASSOCIAÇÃO POLICIAL DE ASSISTÊNCIA A SAÚDE DA BAIXADA SANTISTA
+  • 00073193000100 - DENTAL-MED ASSISTENCIA ODONTOLOGICA S/S LTDA
+  • 00103956000119 - UNIMED LITORAL SUL/RS - COOPERATIVA DE ASSISTÊNCIA À SAÚDE LTDA.
+  • 00111826000128 - UNIMED ARARUAMA COOPERATIVA DE TRABALHO MÉDICO LTDA
+  • 00119565000192 - UNIODONTO FRONTEIRA OESTE/RS COOPERATIVA ODONTOLÓGICA LTDA.
+  • 00147571000153 - ASSOCIAÇÃO POLICIAL DE ASSISTÊNCIA À SAÚDE DE BAURU
+
+--------------------------------------------------------------------------------
+CNPJs COM DUPLICATA NO CADASTRO
+--------------------------------------------------------------------------------
+Nenhum CNPJ com duplicata
+
+
+--------------------------------------------------------------------------------
+ESTRATÉGIA DE PROCESSAMENTO
+--------------------------------------------------------------------------------
+Tratamento de duplicatas: USAR PRIMEIRO
+Justificativa:
+  - Minimiza perda de dados (não descartamos registros)
+  - Prioriza consistência (sempre mesmo resultado)
+  - Permite rastreabilidade (observações indicam duplicata)
+
+Tratamento de sem match:
+  - Preservados com colunas em branco (RegistroANS, Modalidade, UF)
+  - Status = NO_MATCH_CADASTRO
+  - Observação indica falta de match

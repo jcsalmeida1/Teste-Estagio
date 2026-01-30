@@ -1,0 +1,66 @@
+2026-01-28 23:05:57,641 - [INFO] ================================================================================
+2026-01-28 23:05:57,641 - [INFO] PROCESSADOR DE DESPESAS COM EVENTOS/SINISTROS
+2026-01-28 23:05:57,641 - [INFO] ================================================================================
+2026-01-28 23:05:57,642 - [INFO] Workspace: c:\Users\jcdet\Documents\Teste Estagio v2.0
+2026-01-28 23:05:57,642 - [INFO] Arquivos encontrados: 3
+2026-01-28 23:05:57,642 - [INFO] Estrategia: Processamento Incremental
+2026-01-28 23:05:57,642 - [INFO] Tamanho do chunk: 50,000 linhas
+2026-01-28 23:05:57,642 - [INFO] ================================================================================
+
+2026-01-28 23:05:57,643 - [INFO] Iniciando processamento: 1T2025.csv
+2026-01-28 23:05:57,659 - [INFO]   Encoding detectado: utf-8
+2026-01-28 23:05:58,877 - [INFO]   Chunk 1: 6,124 registros | R$ 23,781,175,781.07
+2026-01-28 23:05:59,905 - [INFO]   Chunk 2: 5,812 registros | R$ 20,636,563,120.92
+2026-01-28 23:06:01,068 - [INFO]   Chunk 3: 5,901 registros | R$ 96,041,299,817.68
+2026-01-28 23:06:02,205 - [INFO]   Chunk 4: 6,127 registros | R$ 6,183,643,999.25
+2026-01-28 23:06:03,203 - [INFO]   Chunk 5: 5,834 registros | R$ 4,645,874,565.05
+2026-01-28 23:06:04,334 - [INFO]   Chunk 6: 6,536 registros | R$ 6,270,428,862.23
+2026-01-28 23:06:05,377 - [INFO]   Chunk 7: 6,230 registros | R$ 15,227,210,689.12
+2026-01-28 23:06:06,531 - [INFO]   Chunk 8: 5,445 registros | R$ 60,657,445,560.01
+2026-01-28 23:06:07,690 - [INFO]   Chunk 9: 6,352 registros | R$ 36,037,393,004.00
+2026-01-28 23:06:08,812 - [INFO]   Chunk 10: 6,741 registros | R$ 18,270,248,518.74
+2026-01-28 23:06:09,815 - [INFO]   Chunk 11: 6,249 registros | R$ 11,110,855,960.02
+2026-01-28 23:06:10,867 - [INFO]   Chunk 12: 6,987 registros | R$ 6,319,762,908.60
+2026-01-28 23:06:11,874 - [INFO]   Chunk 13: 6,224 registros | R$ 54,457,644,481.49
+2026-01-28 23:06:13,077 - [INFO]   Chunk 14: 6,142 registros | R$ 21,894,560,257.35
+2026-01-28 23:06:13,206 - [INFO]   Chunk 15: 700 registros | R$ 222,674,828.32
+2026-01-28 23:06:13,207 - [INFO]   [CONCLUSAO] 1T2025.csv: 87,404 linhas de sinistro | R$ 381,756,782,353.85
+2026-01-28 23:06:14,614 - [INFO]   Salvo: c:\Users\jcdet\Documents\Teste Estagio v2.0\processados\1T2025_SINISTROS.csv
+2026-01-28 23:06:14,617 - [INFO] Iniciando processamento: 2T2025.csv
+2026-01-28 23:06:14,626 - [INFO]   Encoding detectado: utf-8
+2026-01-28 23:06:15,878 - [INFO]   Chunk 1: 6,544 registros | R$ 52,350,376,397.03
+2026-01-28 23:06:17,130 - [INFO]   Chunk 2: 5,639 registros | R$ 39,902,461,850.11
+2026-01-28 23:06:18,332 - [INFO]   Chunk 3: 5,619 registros | R$ 17,288,661,337.91
+2026-01-28 23:06:19,653 - [INFO]   Chunk 4: 6,011 registros | R$ 15,568,226,634.30
+2026-01-28 23:06:20,910 - [INFO]   Chunk 5: 6,827 registros | R$ 2,848,408,155.61
+2026-01-28 23:06:22,221 - [INFO]   Chunk 6: 6,094 registros | R$ 7,378,912,578.19
+2026-01-28 23:06:23,561 - [INFO]   Chunk 7: 5,895 registros | R$ 12,720,305,709.19
+2026-01-28 23:06:24,855 - [INFO]   Chunk 8: 5,889 registros | R$ 41,766,704,657.91
+2026-01-28 23:06:26,145 - [INFO]   Chunk 9: 6,195 registros | R$ 50,089,133,658.67
+2026-01-28 23:06:27,365 - [INFO]   Chunk 10: 5,742 registros | R$ 44,301,944,189.02
+2026-01-28 23:06:28,758 - [INFO]   Chunk 11: 6,458 registros | R$ 37,525,760,274.48
+2026-01-28 23:06:30,082 - [INFO]   Chunk 12: 6,317 registros | R$ 29,898,673,671.49
+2026-01-28 23:06:31,337 - [INFO]   Chunk 13: 5,852 registros | R$ 22,963,099,511.01
+2026-01-28 23:06:32,359 - [INFO]   Chunk 14: 6,377 registros | R$ 29,935,814,726.02
+2026-01-28 23:06:32,359 - [INFO]   [CONCLUSAO] 2T2025.csv: 85,459 linhas de sinistro | R$ 404,538,483,350.94
+2026-01-28 23:06:33,904 - [INFO]   Salvo: c:\Users\jcdet\Documents\Teste Estagio v2.0\processados\2T2025_SINISTROS.csv
+2026-01-28 23:06:33,908 - [INFO] Iniciando processamento: 3T2025.csv
+2026-01-28 23:06:33,916 - [INFO]   Encoding detectado: utf-8
+2026-01-28 23:06:35,181 - [INFO]   Chunk 1: 6,256 registros | R$ 53,138,923,944.69
+2026-01-28 23:06:36,511 - [INFO]   Chunk 2: 5,959 registros | R$ 19,261,678,798.33
+2026-01-28 23:06:37,690 - [INFO]   Chunk 3: 6,424 registros | R$ 6,576,286,979.42
+2026-01-28 23:06:38,875 - [INFO]   Chunk 4: 5,338 registros | R$ 9,008,636,866.70
+2026-01-28 23:06:40,133 - [INFO]   Chunk 5: 6,131 registros | R$ 25,532,794,767.76
+2026-01-28 23:06:41,470 - [INFO]   Chunk 6: 5,805 registros | R$ 25,588,849,575.35
+2026-01-28 23:06:42,753 - [INFO]   Chunk 7: 5,622 registros | R$ 116,964,637,594.91
+2026-01-28 23:06:43,943 - [INFO]   Chunk 8: 5,760 registros | R$ 15,234,597,648.48
+2026-01-28 23:06:45,068 - [INFO]   Chunk 9: 6,314 registros | R$ 13,517,166,226.15
+2026-01-28 23:06:46,439 - [INFO]   Chunk 10: 6,380 registros | R$ 30,225,812,979.67
+2026-01-28 23:06:47,646 - [INFO]   Chunk 11: 6,660 registros | R$ 45,844,934,087.35
+2026-01-28 23:06:48,885 - [INFO]   Chunk 12: 6,761 registros | R$ 32,486,168,154.49
+2026-01-28 23:06:50,077 - [INFO]   Chunk 13: 6,405 registros | R$ 5,165,115,900.78
+2026-01-28 23:06:52,128 - [INFO]   Chunk 14: 6,536 registros | R$ 4,437,720,696.97
+2026-01-28 23:06:52,592 - [INFO]   Chunk 15: 1,553 registros | R$ 1,915,933,556.72
+2026-01-28 23:06:52,592 - [INFO]   [CONCLUSAO] 3T2025.csv: 87,904 linhas de sinistro | R$ 404,899,257,777.77
+2026-01-28 23:06:54,368 - [INFO]   Salvo: c:\Users\jcdet\Documents\Teste Estagio v2.0\processados\3T2025_SINISTROS.csv
+2026-01-28 23:06:54,390 - [INFO] Relatorio salvo em: c:\Users\jcdet\Documents\Teste Estagio v2.0\RELATORIO_PROCESSAMENTO.txt

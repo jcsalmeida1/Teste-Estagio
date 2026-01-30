@@ -1,0 +1,84 @@
+# ⚡ INÍCIO RÁPIDO - 5 Minutos
+
+## 1️⃣ Configuração (1 minuto)
+
+Edite o arquivo `api_server/.env`:
+
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=sua_senha_aqui
+DB_NAME=despesas_operadoras
+DB_PORT=3306
+```
+
+## 2️⃣ Importar Banco (1 minuto)
+
+```bash
+mysql -u root -p despesas_operadoras < importacao_mysql_8_0_CORRIGIDA.sql
+```
+
+## 3️⃣ Iniciar Backend (1 minuto)
+
+**Windows:**
+```cmd
+start_server.bat
+```
+
+**Linux/macOS:**
+```bash
+./start_server.sh
+```
+
+## 4️⃣ Iniciar Frontend (1 minuto)
+
+Em outro terminal:
+
+**Windows:**
+```cmd
+start_web.bat
+```
+
+**Linux/macOS:**
+```bash
+./start_web.sh
+```
+
+## 5️⃣ Acessar (1 minuto)
+
+Abra no navegador: **http://localhost:8080**
+
+---
+
+## ✅ Pronto!
+
+- API em: `http://localhost:8000`
+- Docs: `http://localhost:8000/docs`
+- Web: `http://localhost:8080`
+
+---
+
+## 📚 Documentação
+
+| Arquivo | Para o quê? |
+|---------|-----------|
+| **README.md** | Documentação completa |
+| **GUIA_RAPIDO.md** | Passo a passo detalhado |
+| **API_EXEMPLOS.md** | Exemplos de uso da API |
+| **FAQ.md** | Perguntas frequentes |
+| **ESTRUTURA.md** | Descrição de arquivos |
+
+---
+
+## 🆘 Erros Comuns
+
+| Erro | Solução |
+|------|---------|
+| Access Denied | Verifique senha em `.env` |
+| Port 8000 in use | Feche outro processo em porta 8000 |
+| Unknown database | Importe o SQL fornecido |
+| ModuleNotFoundError | Execute `pip install -r requirements.txt` |
+
+---
+
+**Enjoy! 🚀**

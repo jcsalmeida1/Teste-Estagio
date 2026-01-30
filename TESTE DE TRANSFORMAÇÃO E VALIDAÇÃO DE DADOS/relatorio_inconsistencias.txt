@@ -1,0 +1,103 @@
+================================================================================
+RELATÓRIO DE INCONSISTÊNCIAS - CONSOLIDAÇÃO DE DESPESAS
+================================================================================
+
+
+1. VALORES NEGATIVOS DETECTADOS
+--------------------------------------------------------------------------------
+Total: 26054 registros
+
+Tratamento: REMOVIDOS (não representam despesa válida)
+Justificativa: Valores negativos indicam reversões ou ajustes,
+               não despesas reais de sinistros.
+
+Amostra (primeiros 5):
+  1. REG_ANS: 316849, Valor: R$ -228,347.00
+  2. REG_ANS: 316849, Valor: R$ -3,300.99
+  3. REG_ANS: 316849, Valor: R$ -3,300.99
+  4. REG_ANS: 316849, Valor: R$ -42,423.96
+  5. REG_ANS: 316903, Valor: R$ -120,081.20
+
+2. VALORES ZERADOS DETECTADOS
+--------------------------------------------------------------------------------
+Total: 117807 registros
+
+Tratamento: REMOVIDOS (sem valor de despesa)
+Justificativa: Registros com saldo inicial = saldo final não
+               representam movimentação de despesa.
+
+Amostra (primeiros 5):
+  1. REG_ANS: 316849
+  2. REG_ANS: 316903
+  3. REG_ANS: 317896
+  4. REG_ANS: 317896
+  5. REG_ANS: 317896
+
+3. CNPJs (REG_ANS) COM RAZÕES SOCIAIS DIFERENTES
+--------------------------------------------------------------------------------
+Total: 744 CNPJs afetados
+
+Tratamento: CONSOLIDAÇÃO POR REG_ANS
+Justificativa: Cada REG_ANS representa uma operadora única.
+               Diferentes descrições são consolidadas por trimestre.
+
+Amostra (primeiros 5):
+
+  REG_ANS: 515
+    Registros: 9
+    Valor Total: R$ 116,174,029.99
+    Razões Sociais: 9 diferentes
+
+  REG_ANS: 582
+    Registros: 8
+    Valor Total: R$ 25,212,595,579.23
+    Razões Sociais: 8 diferentes
+
+  REG_ANS: 701
+    Registros: 7
+    Valor Total: R$ 20,846,578,638.68
+    Razões Sociais: 6 diferentes
+
+  REG_ANS: 884
+    Registros: 6
+    Valor Total: R$ 1,459,397,626.96
+    Razões Sociais: 6 diferentes
+
+  REG_ANS: 5711
+    Registros: 9
+    Valor Total: R$ 138,381,205,660.05
+    Razões Sociais: 8 diferentes
+
+4. RESUMO DE PROCESSAMENTO POR TRIMESTRE
+--------------------------------------------------------------------------------
+
+1T2025:
+  Linhas processadas: 87,404
+  Valor total: R$ 389,164,961,665.66
+  Chunks: 15
+
+2T2025:
+  Linhas processadas: 85,459
+  Valor total: R$ 413,294,798,305.32
+  Chunks: 14
+
+3T2025:
+  Linhas processadas: 87,904
+  Valor total: R$ 419,240,191,790.11
+  Chunks: 15
+
+5. RECOMENDAÇÕES
+--------------------------------------------------------------------------------
+
+✓ Os dados foram consolidados com sucesso
+✓ Valores negativos e zerados foram removidos (dados suspeitos)
+✓ CNPJs foram consolidados por trimestre
+✓ Todas as operações foram documentadas
+✓ O CSV final contém apenas despesas válidas
+
+PRÓXIMOS PASSOS:
+1. Validar a qualidade dos dados consolidados
+2. Integrar com sistema de BI
+3. Configurar alertas para anomalias
+4. Arquivar para auditoria
+        

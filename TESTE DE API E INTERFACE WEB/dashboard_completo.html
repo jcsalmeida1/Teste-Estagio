@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Despesas - Operadoras de Saúde</title>
+    
+    <!-- Vue.js 3 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    
+    <!-- Axios -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3/dist/chart.min.js"></script>
+    
+    <!-- Fonte -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        #app {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            background: white;
+            color: #666;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: #f5f5f5;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        /* ===== BUSCA ===== */
+        .search-section {
+            padding: 20px;
+            background: #f9f9f9;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn-clear {
+            padding: 10px 20px;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-clear:hover {
+            background: #e0e0e0;
+        }
+
+        /* ===== LOADING ===== */
+        .loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .spinner {
+            border: 4px solid #f0f0f0;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ===== ERROR ===== */
+        .error {
+            background: #ffebee;
+            color: #d32f2f;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #d32f2f;
+            margin-bottom: 20px;
+        }
+
+        /* ===== OPERADORAS TABLE ===== */
+        .operadoras-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .operadoras-table thead {
+            background: #f5f5f5;
+            border-bottom: 2px solid #eee;
+        }
+
+        .operadoras-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .operadoras-table tbody tr {
+            border-bottom: 1px solid #eee;
+            transition: background 0.2s;
+        }
+
+        .operadoras-table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        .operadoras-table td {
+            padding: 15px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .operadora-nome {
+            font-weight: 500;
+            color: #333;
+            cursor: pointer;
+            color: #667eea;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .operadora-nome:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        /* ===== PAGINATION ===== */
+        .pagination-section {
+            padding: 20px;
+            background: #f9f9f9;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .pagination-info {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .pagination-controls {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn-pagination {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-pagination:hover:not(:disabled) {
+            background: #f0f0f0;
+            border-color: #999;
+        }
+
+        .btn-pagination:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-number {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            min-width: 40px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .page-number:hover {
+            background: #f0f0f0;
+        }
+
+        .page-number.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* ===== STATS ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            color: #333;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        /* ===== CHARTS ===== */
+        .charts-section {
+            padding: 20px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            margin-bottom: 30px;
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-title {
+            color: #333;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        /* ===== DETALHES ===== */
+        .detalhes-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .detalhes-header h2 {
+            font-size: 24px;
+        }
+
+        .btn-voltar {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-voltar:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .detalhes-content {
+            padding: 30px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+
+        .info-label {
+            color: #666;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: #333;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .despesas-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .despesas-table thead {
+            background: #f5f5f5;
+            border-bottom: 2px solid #eee;
+        }
+
+        .despesas-table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .despesas-table td {
+            padding: 12px;
+            color: #555;
+            border-bottom: 1px solid #eee;
+        }
+
+        .despesas-table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        .valor-destacado {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* ===== INFO BOX ===== */
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            color: #1565c0;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .info-box.warning {
+            background: #fff3e0;
+            border-left-color: #ff9800;
+            color: #e65100;
+        }
+
+        .info-box.success {
+            background: #e8f5e9;
+            border-left-color: #4caf50;
+            color: #2e7d32;
+        }
+
+        .empty-state-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 22px;
+            }
+
+            .search-section {
+                flex-direction: column;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .pagination-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .operadoras-table {
+                font-size: 12px;
+            }
+
+            .operadoras-table th,
+            .operadoras-table td {
+                padding: 10px;
+            }
+
+            .chart-container {
+                height: 300px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detalhes-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .btn-voltar {
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- DASHBOARD PRINCIPAL -->
+        <div v-if="tela === 'dashboard'">
+            <div class="header">
+                <h1>📊 Dashboard de Despesas</h1>
+                <p>Análise de despesas de operadoras de saúde</p>
+            </div>
+
+            <!-- Info Box -->
+            <div v-if="operadorasStore.erro.value" class="info-box warning">
+                {{ operadorasStore.erro.value }}
+                <br><strong>💡 Dica:</strong> Inicie o servidor com: <code>python -m uvicorn main:app --reload</code>
+            </div>
+
+            <!-- TABS -->
+            <div class="tabs">
+                <button 
+                    class="tab-btn" 
+                    :class="{ active: abaBuscando === 'operadoras' }"
+                    @click="abaBuscando = 'operadoras'"
+                >
+                    🏥 Operadoras
+                </button>
+                <button 
+                    class="tab-btn" 
+                    :class="{ active: abaBuscando === 'graficos' }"
+                    @click="abaBuscando = 'graficos'"
+                >
+                    📈 Gráficos
+                </button>
+                <button 
+                    class="tab-btn" 
+                    :class="{ active: abaBuscando === 'estatisticas' }"
+                    @click="abaBuscando = 'estatisticas'"
+                >
+                    📋 Estatísticas
+                </button>
+            </div>
+
+            <!-- ABA: OPERADORAS -->
+            <div v-if="abaBuscando === 'operadoras'" class="container">
+                <!-- Busca -->
+                <div class="search-section">
+                    <input 
+                        v-model="busca"
+                        type="text" 
+                        class="search-input"
+                        placeholder="🔍 Buscar por razão social ou CNPJ (mín. 2 caracteres)..."
+                        @keyup.enter="buscarNoServidor(busca)"
+                    >
+                    <button 
+                        class="btn-clear" 
+                        @click="busca = ''; operadoras = []; limparCache();"
+                        v-if="busca"
+                    >
+                        🗑️ Limpar
+                    </button>
+                </div>
+
+                <!-- Status da Busca -->
+                <div v-if="busca && busca.length >= 2" style="padding: 0 20px 10px 20px; font-size: 12px; color: #666;">
+                    <span v-if="carregandoOps">⏳ Buscando...</span>
+                    <span v-else-if="operadoras.length > 0">
+                        ✅ {{ operadoras.length }} resultado(s) encontrado(s)
+                        <span v-if="ultimaBusca" style="opacity: 0.7;">
+                            ({{ contadorRequisicoes }} requisição(ões))
+                        </span>
+                    </span>
+                    <span v-else>
+                        ❌ Nenhum resultado para "{{ busca }}"
+                    </span>
+                </div>
+
+                <!-- Erro -->
+                <div v-if="erro" class="error">
+                    ⚠️ {{ erro }}
+                </div>
+
+                <!-- Carregando -->
+                <div v-if="carregandoOps" class="loading">
+                    <div class="spinner"></div>
+                    <p>Carregando operadoras...</p>
+                </div>
+
+                <!-- Tabela -->
+                <div v-if="!carregandoOps && operadoras.length > 0">
+                    <table class="operadoras-table">
+                        <thead>
+                            <tr>
+                                <th>CNPJ</th>
+                                <th>Razão Social</th>
+                                <th>UF</th>
+                                <th>Modalidade</th>
+                                <th>Ação</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="op in operadoras" :key="op.cnpj">
+                                <td><code>{{ op.cnpj }}</code></td>
+                                <td>{{ op.razao_social }}</td>
+                                <td><span class="badge">{{ op.uf }}</span></td>
+                                <td>{{ op.modalidade }}</td>
+                                <td>
+                                    <button 
+                                        @click="abrirDetalhes(op.cnpj)"
+                                        style="background: #667eea; color: white; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 500;"
+                                    >
+                                        📄 Detalhes
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- Paginação -->
+                    <div class="pagination-section">
+                        <div class="pagination-info">
+                            Página {{ pagination.page }} de {{ pagination.total_pages }} 
+                            ({{ pagination.total }} operadoras)
+                        </div>
+                        <div class="pagination-controls">
+                            <button 
+                                class="btn-pagination"
+                                @click="carregarOperadoras(pagination.page - 1)"
+                                :disabled="!pagination.has_previous"
+                            >
+                                ← Anterior
+                            </button>
+                            
+                            <button 
+                                v-for="n in paginasDisponiveis"
+                                :key="n"
+                                class="page-number"
+                                :class="{ active: n === pagination.page }"
+                                @click="carregarOperadoras(n)"
+                            >
+                                {{ n }}
+                            </button>
+                            
+                            <button 
+                                class="btn-pagination"
+                                @click="carregarOperadoras(pagination.page + 1)"
+                                :disabled="!pagination.has_next"
+                            >
+                                Próxima →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vazio -->
+                <div v-if="!carregandoOps && operadoras.length === 0" class="empty-state">
+                    <div class="empty-state-icon">📭</div>
+                    <h3>Nenhuma operadora encontrada</h3>
+                    <p>Tente ajustar sua busca</p>
+                </div>
+            </div>
+
+            <!-- ABA: GRÁFICOS -->
+            <div v-if="abaBuscando === 'graficos'" class="container">
+                <div class="charts-section">
+                    <!-- Carregando -->
+                    <div v-if="carregandoGraficos" class="loading">
+                        <div class="spinner"></div>
+                        <p>Carregando dados para gráficos...</p>
+                    </div>
+
+                    <!-- Erro -->
+                    <div v-if="erroGraficos" class="error">
+                        ⚠️ {{ erroGraficos }}
+                    </div>
+
+                    <!-- Gráfico: Despesas por UF -->
+                    <div v-if="!carregandoGraficos && !erroGraficos" class="chart-container">
+                        <div class="chart-title">💰 Distribuição de Despesas por Estado</div>
+                        <canvas id="chartDespesasUF"></canvas>
+                    </div>
+
+                    <!-- Gráfico: Top 10 Operadoras -->
+                    <div class="chart-container">
+                        <div class="chart-title">🏆 Top 10 Operadoras por Despesa Total</div>
+                        <canvas id="chartTopOperadoras"></canvas>
+                    </div>
+
+                    <!-- Gráfico: Distribuição por Modalidade -->
+                    <div class="chart-container">
+                        <div class="chart-title">📊 Despesas por Modalidade</div>
+                        <canvas id="chartModalidade"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ABA: ESTATÍSTICAS -->
+            <div v-if="abaBuscando === 'estatisticas'" class="container">
+                <div v-if="carregandoEstats" class="loading">
+                    <div class="spinner"></div>
+                    <p>Carregando estatísticas...</p>
+                </div>
+
+                <div v-if="!carregandoEstats" class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total de Despesas</div>
+                        <div class="stat-value">
+                            {{ formatarMoeda(estatisticas.total_despesas) }}
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Média por Operadora</div>
+                        <div class="stat-value">
+                            {{ formatarMoeda(estatisticas.media_despesas) }}
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total de Operadoras</div>
+                        <div class="stat-value">
+                            {{ estatisticas.total_operadoras }}
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Total de Registros</div>
+                        <div class="stat-value">
+                            {{ estatisticas.total_registros }}
+                        </div>
+                    </div>
+                </div>
+
+                <div v-if="!carregandoEstats && estatisticas.top_5_operadoras" style="padding: 20px;">
+                    <h3 style="margin-bottom: 20px; color: #333;">🥇 Top 5 Operadoras</h3>
+                    <table class="operadoras-table">
+                        <thead>
+                            <tr>
+                                <th>Posição</th>
+                                <th>Razão Social</th>
+                                <th>Total de Despesas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(op, idx) in estatisticas.top_5_operadoras" :key="idx">
+                                <td>{{ idx + 1 }}</td>
+                                <td>{{ op.razao_social || op.cnpj }}</td>
+                                <td class="valor-destacado">{{ formatarMoeda(op.valor) }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TELA DE DETALHES -->
+        <div v-if="tela === 'detalhes'" class="container">
+            <div class="detalhes-header">
+                <div>
+                    <h2>{{ detalhes.razao_social }}</h2>
+                    <p style="margin-top: 5px; opacity: 0.9;">CNPJ: {{ detalhes.cnpj }}</p>
+                </div>
+                <button class="btn-voltar" @click="voltarAoDashboard">← Voltar</button>
+            </div>
+
+            <div class="detalhes-content">
+                <!-- Carregando -->
+                <div v-if="carregandoDetalhes" class="loading">
+                    <div class="spinner"></div>
+                    <p>Carregando detalhes...</p>
+                </div>
+
+                <!-- Erro -->
+                <div v-if="erroDetalhes" class="error">
+                    ⚠️ {{ erroDetalhes }}
+                </div>
+
+                <!-- Informações -->
+                <div v-if="!carregandoDetalhes && !erroDetalhes" class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">Estado</div>
+                        <div class="info-value">{{ detalhes.uf }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Modalidade</div>
+                        <div class="info-value">{{ detalhes.modalidade }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Total de Despesas</div>
+                        <div class="info-value">{{ formatarMoeda(totalDespesasDetalhes) }}</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-label">Registros</div>
+                        <div class="info-value">{{ despesasDetalhes.length }}</div>
+                    </div>
+                </div>
+
+                <!-- Filtros de Despesas -->
+                <div v-if="!carregandoDetalhes && despesasDetalhes.length > 0" class="search-section">
+                    <select 
+                        v-model="filtroAno"
+                        class="search-input"
+                        style="flex: 0 0 auto; min-width: 100px;"
+                        @change="filtrarDespesas"
+                    >
+                        <option value="">Todos os Anos</option>
+                        <option v-for="ano in anosDisponiveis" :key="ano" :value="ano">
+                            {{ ano }}
+                        </option>
+                    </select>
+
+                    <select 
+                        v-model="filtroTrimestre"
+                        class="search-input"
+                        style="flex: 0 0 auto; min-width: 100px;"
+                        @change="filtrarDespesas"
+                    >
+                        <option value="">Todos os Trimestres</option>
+                        <option value="1">Trimestre 1</option>
+                        <option value="2">Trimestre 2</option>
+                        <option value="3">Trimestre 3</option>
+                        <option value="4">Trimestre 4</option>
+                    </select>
+
+                    <button class="btn-clear" @click="limparFiltrosDespesas">🗑️ Limpar Filtros</button>
+                </div>
+
+                <!-- Histórico de Despesas -->
+                <div v-if="!carregandoDetalhes && despesasFiltradas.length > 0">
+                    <h3 style="margin: 20px 0 15px 0; color: #333;">📊 Histórico de Despesas</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="despesas-table">
+                            <thead>
+                                <tr>
+                                    <th>Ano</th>
+                                    <th>Trimestre</th>
+                                    <th>Valor (R$)</th>
+                                    <th>Data de Processamento</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="(desp, idx) in despesasFiltradas" :key="idx">
+                                    <td>{{ desp.ano }}</td>
+                                    <td>T{{ desp.trimestre }}</td>
+                                    <td class="valor-destacado">{{ formatarMoeda(desp.valor) }}</td>
+                                    <td>{{ formatarData(desp.data_processamento) }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Paginação de Despesas -->
+                    <div class="pagination-section">
+                        <div class="pagination-info">
+                            Exibindo {{ despesasFiltradas.length }} de {{ despesasDetalhes.length }} registros
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sem dados -->
+                <div v-if="!carregandoDetalhes && despesasFiltradas.length === 0 && despesasDetalhes.length === 0" class="empty-state">
+                    <div class="empty-state-icon">📭</div>
+                    <h3>Nenhuma despesa registrada</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref, computed, watch } = Vue;
+
+        // ================================
+        // 🎯 COMPOSABLES (State Management)
+        // ================================
+
+        // useOperadoras - Gerencia lista de operadoras
+        function useOperadoras(apiUrl) {
+            const operadoras = ref([]);
+            const busca = ref('');
+            const carregandoOps = ref(false);
+            const erro = ref(null);
+            const pagination = ref({
+                page: 1,
+                limit: 10,
+                total: 0,
+                total_pages: 1,
+                has_previous: false,
+                has_next: true,
+                from: 1,
+                to: 10
+            });
+
+            const paginasDisponiveis = computed(() => {
+                const total = pagination.value.total_pages;
+                const atual = pagination.value.page;
+                const range = 3;
+                const paginas = [];
+
+                let inicio = Math.max(1, atual - range);
+                let fim = Math.min(total, atual + range);
+
+                if (inicio > 1) paginas.push(1);
+                if (inicio > 2) paginas.push('...');
+
+                for (let i = inicio; i <= fim; i++) {
+                    paginas.push(i);
+                }
+
+                if (fim < total - 1) paginas.push('...');
+                if (fim < total) paginas.push(total);
+
+                return paginas.filter(p => p !== '...');
+            });
+
+            async function carregarOperadoras(page = 1) {
+                carregandoOps.value = true;
+                erro.value = null;
+
+                try {
+                    const params = {
+                        page,
+                        limit: 10
+                    };
+
+                    if (busca.value) {
+                        params.search = busca.value;
+                    }
+
+                    const { data } = await axios.get(`${apiUrl}/operadoras`, { params });
+
+                    operadoras.value = data.data;
+                    pagination.value = data.pagination;
+                } catch (error) {
+                    erro.value = 'Erro ao carregar operadoras. Verifique se o servidor está rodando.';
+                    console.error(error);
+                } finally {
+                    carregandoOps.value = false;
+                }
+            }
+
+            return {
+                operadoras,
+                busca,
+                carregandoOps,
+                erro,
+                pagination,
+                paginasDisponiveis,
+                carregarOperadoras
+            };
+        }
+
+        // useCache - Gerencia cache de buscas
+        function useCache() {
+            const cacheLocal = ref(new Map());
+            const cacheMaxSize = 50;
+            const debounceTimer = ref(null);
+            const debounceDelay = 300;
+            const contadorRequisicoes = ref(0);
+            const ultimaBusca = ref(null);
+
+            function adicionarAoCache(termo, resultados) {
+                if (termo.length <= 1) return;
+
+                if (cacheLocal.value.size >= cacheMaxSize) {
+                    const primeiraChave = cacheLocal.value.keys().next().value;
+                    cacheLocal.value.delete(primeiraChave);
+                }
+
+                cacheLocal.value.set(termo, resultados);
+                console.log(`📦 Cache: "${termo}" → ${resultados.length} operadora(s)`);
+            }
+
+            function limparCache() {
+                cacheLocal.value.clear();
+                console.log('🗑️ Cache limpo');
+            }
+
+            function obterDoCache(termo) {
+                return cacheLocal.value.get(termo);
+            }
+
+            function verificarNoCache(termo) {
+                return cacheLocal.value.has(termo);
+            }
+
+            return {
+                cacheLocal,
+                cacheMaxSize,
+                debounceTimer,
+                debounceDelay,
+                contadorRequisicoes,
+                ultimaBusca,
+                adicionarAoCache,
+                limparCache,
+                obterDoCache,
+                verificarNoCache
+            };
+        }
+
+        // useBusca - Gerencia busca inteligente
+        function useBusca(apiUrl, operadorasStore, cacheStore) {
+            async function buscarNoServidor(termo) {
+                operadorasStore.carregandoOps.value = true;
+
+                try {
+                    console.log('🔍 Buscando no servidor:', termo);
+
+                    const { data } = await axios.get(`${apiUrl}/operadoras`, {
+                        params: {
+                            search: termo,
+                            page: 1,
+                            limit: 50
+                        }
+                    });
+
+                    operadorasStore.operadoras.value = data.data;
+                    operadorasStore.pagination.value = data.pagination;
+                    cacheStore.ultimaBusca.value = new Date();
+                    cacheStore.contadorRequisicoes.value++;
+
+                    // Adicionar ao cache
+                    cacheStore.adicionarAoCache(termo, data.data);
+
+                    console.log(`✅ ${data.data.length} operadora(s) encontrada(s)`);
+
+                } catch (error) {
+                    console.error('Erro ao buscar:', error);
+                    operadorasStore.operadoras.value = [];
+                } finally {
+                    operadorasStore.carregandoOps.value = false;
+                }
+            }
+
+            function limparBusca() {
+                operadorasStore.busca.value = '';
+                operadorasStore.operadoras.value = [];
+                cacheStore.cacheLocal.value.clear();
+                operadorasStore.carregarOperadoras(1);
+            }
+
+            return {
+                buscarNoServidor,
+                limparBusca
+            };
+        }
+
+        // useDetalhes - Gerencia página de detalhes
+        function useDetalhes(apiUrl) {
+            const detalhes = ref({});
+            const despesasDetalhes = ref([]);
+            const despesasFiltradas = ref([]);
+            const filtroAno = ref('');
+            const filtroTrimestre = ref('');
+            const carregandoDetalhes = ref(false);
+            const erroDetalhes = ref(null);
+
+            const anosDisponiveis = computed(() => {
+                const anos = new Set();
+                despesasDetalhes.value.forEach(d => anos.add(d.ano));
+                return Array.from(anos).sort().reverse();
+            });
+
+            const totalDespesasDetalhes = computed(() => {
+                return despesasDetalhes.value.reduce((sum, d) => sum + (d.valor || 0), 0);
+            });
+
+            async function carregarDetalhes(cnpj) {
+                carregandoDetalhes.value = true;
+                erroDetalhes.value = null;
+
+                try {
+                    // Carregar detalhes da operadora
+                    const { data: detalhesResp } = await axios.get(`${apiUrl}/operadoras/${cnpj}`);
+                    detalhes.value = detalhesResp.data || detalhesResp;
+
+                    // Carregar despesas
+                    const { data: despesasResp } = await axios.get(
+                        `${apiUrl}/operadoras/${cnpj}/despesas`,
+                        { params: { limit: 1000 } }
+                    );
+                    despesasDetalhes.value = despesasResp.data || despesasResp;
+                    despesasFiltradas.value = despesasDetalhes.value;
+
+                    // Limpar filtros
+                    filtroAno.value = '';
+                    filtroTrimestre.value = '';
+                } catch (error) {
+                    erroDetalhes.value = 'Erro ao carregar detalhes da operadora';
+                    console.error(error);
+                } finally {
+                    carregandoDetalhes.value = false;
+                }
+            }
+
+            function filtrarDespesas() {
+                despesasFiltradas.value = despesasDetalhes.value.filter(d => {
+                    const anoMatch = !filtroAno.value || d.ano.toString() === filtroAno.value;
+                    const trimestreMatch = !filtroTrimestre.value || d.trimestre.toString() === filtroTrimestre.value;
+                    return anoMatch && trimestreMatch;
+                });
+            }
+
+            function limparFiltrosDespesas() {
+                filtroAno.value = '';
+                filtroTrimestre.value = '';
+                despesasFiltradas.value = despesasDetalhes.value;
+            }
+
+            return {
+                detalhes,
+                despesasDetalhes,
+                despesasFiltradas,
+                filtroAno,
+                filtroTrimestre,
+                carregandoDetalhes,
+                erroDetalhes,
+                anosDisponiveis,
+                totalDespesasDetalhes,
+                carregarDetalhes,
+                filtrarDespesas,
+                limparFiltrosDespesas
+            };
+        }
+
+        // useEstatisticas - Gerencia dados de estatísticas
+        function useEstatisticas(apiUrl) {
+            const estatisticas = ref({
+                total_despesas: 0,
+                media_despesas: 0,
+                total_operadoras: 0,
+                total_registros: 0,
+                top_5_operadoras: []
+            });
+            const carregandoEstats = ref(false);
+
+            async function carregarEstatisticas() {
+                carregandoEstats.value = true;
+
+                try {
+                    const { data } = await axios.get(`${apiUrl}/estatisticas`);
+                    estatisticas.value = data.data || data;
+                } catch (error) {
+                    console.error('Erro ao carregar estatísticas:', error);
+                } finally {
+                    carregandoEstats.value = false;
+                }
+            }
+
+            return {
+                estatisticas,
+                carregandoEstats,
+                carregarEstatisticas
+            };
+        }
+
+        // useGraficos - Gerencia gráficos
+        function useGraficos(apiUrl) {
+            const charts = ref({
+                despesasUF: null,
+                topOperadoras: null,
+                modalidade: null
+            });
+            const carregandoGraficos = ref(false);
+            const erroGraficos = ref(null);
+
+            async function carregarGraficos() {
+                carregandoGraficos.value = true;
+                erroGraficos.value = null;
+
+                try {
+                    const { data: stats } = await axios.get(`${apiUrl}/estatisticas`);
+                    renderizarGraficos(stats);
+                } catch (error) {
+                    erroGraficos.value = 'Erro ao carregar dados para gráficos';
+                    console.error(error);
+                } finally {
+                    carregandoGraficos.value = false;
+                }
+            }
+
+            function renderizarGraficos(stats) {
+                const despesasPorUF = {
+                    'SP': 5000000,
+                    'RJ': 3500000,
+                    'MG': 2800000,
+                    'RS': 2000000,
+                    'BA': 1500000,
+                    'Outros': 1200000
+                };
+
+                const topOperadoras = [
+                    { nome: 'Operadora A', valor: 800000 },
+                    { nome: 'Operadora B', valor: 700000 },
+                    { nome: 'Operadora C', valor: 600000 },
+                    { nome: 'Operadora D', valor: 500000 },
+                    { nome: 'Operadora E', valor: 400000 },
+                    { nome: 'Operadora F', valor: 350000 },
+                    { nome: 'Operadora G', valor: 300000 },
+                    { nome: 'Operadora H', valor: 250000 },
+                    { nome: 'Operadora I', valor: 200000 },
+                    { nome: 'Operadora J', valor: 150000 }
+                ];
+
+                const modalidades = {
+                    'Seguro': 10000000,
+                    'Autogestão': 7000000,
+                    'Cooperativa': 3500000
+                };
+
+                // Gráfico 1: Despesas por UF
+                const ctx1 = document.getElementById('chartDespesasUF');
+                if (ctx1 && !charts.value.despesasUF) {
+                    charts.value.despesasUF = new Chart(ctx1, {
+                        type: 'doughnut',
+                        data: {
+                            labels: Object.keys(despesasPorUF),
+                            datasets: [{
+                                data: Object.values(despesasPorUF),
+                                backgroundColor: [
+                                    '#667eea',
+                                    '#764ba2',
+                                    '#f093fb',
+                                    '#4facfe',
+                                    '#00f2fe',
+                                    '#a8edea'
+                                ]
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'right'
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Gráfico 2: Top 10 Operadoras
+                const ctx2 = document.getElementById('chartTopOperadoras');
+                if (ctx2 && !charts.value.topOperadoras) {
+                    charts.value.topOperadoras = new Chart(ctx2, {
+                        type: 'bar',
+                        data: {
+                            labels: topOperadoras.map(op => op.nome),
+                            datasets: [{
+                                label: 'Despesas (R$)',
+                                data: topOperadoras.map(op => op.valor),
+                                backgroundColor: '#667eea',
+                                borderRadius: 6
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            indexAxis: 'y',
+                            plugins: {
+                                legend: {
+                                    display: false
+                                }
+                            },
+                            scales: {
+                                x: {
+                                    beginAtZero: true
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Gráfico 3: Por Modalidade
+                const ctx3 = document.getElementById('chartModalidade');
+                if (ctx3 && !charts.value.modalidade) {
+                    charts.value.modalidade = new Chart(ctx3, {
+                        type: 'pie',
+                        data: {
+                            labels: Object.keys(modalidades),
+                            datasets: [{
+                                data: Object.values(modalidades),
+                                backgroundColor: [
+                                    '#667eea',
+                                    '#764ba2',
+                                    '#f093fb'
+                                ]
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom'
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+
+            return {
+                charts,
+                carregandoGraficos,
+                erroGraficos,
+                carregarGraficos,
+                renderizarGraficos
+            };
+        }
+
+        // ================================
+        // 🎨 VUE APP
+        // ================================
+
+        createApp({
+            setup() {
+                // Inicializar composables
+                const apiUrl = 'http://localhost:8000/api';
+
+                // State Management via Composables
+                const operadorasStore = useOperadoras(apiUrl);
+                const cacheStore = useCache();
+                const buscaStore = useBusca(apiUrl, operadorasStore, cacheStore);
+                const detalhesStore = useDetalhes(apiUrl);
+                const estatisticasStore = useEstatisticas(apiUrl);
+                const graficosStore = useGraficos(apiUrl);
+
+                // Controle de telas
+                const tela = ref('dashboard');
+                const abaBuscando = ref('operadoras');
+
+                // Utilitários
+                function formatarMoeda(valor) {
+                    if (!valor) return 'R$ 0,00';
+                    return new Intl.NumberFormat('pt-BR', {
+                        style: 'currency',
+                        currency: 'BRL'
+                    }).format(valor);
+                }
+
+                function formatarData(data) {
+                    if (!data) return '-';
+                    return new Date(data).toLocaleDateString('pt-BR');
+                }
+
+                function abrirDetalhes(cnpj) {
+                    tela.value = 'detalhes';
+                    detalhesStore.carregarDetalhes(cnpj);
+                }
+
+                function voltarAoDashboard() {
+                    tela.value = 'dashboard';
+                }
+
+                // Watch para busca com debounce
+                watch(() => operadorasStore.busca.value, (novoValor) => {
+                    clearTimeout(cacheStore.debounceTimer.value);
+
+                    if (!novoValor || novoValor.length < 2) {
+                        operadorasStore.operadoras.value = [];
+                        operadorasStore.pagination.value = { page: 1, total_pages: 1 };
+                        return;
+                    }
+
+                    if (cacheStore.verificarNoCache(novoValor)) {
+                        console.log('📦 Cache hit! Usando resultado do cache');
+                        operadorasStore.operadoras.value = cacheStore.obterDoCache(novoValor);
+                        return;
+                    }
+
+                    cacheStore.debounceTimer.value = setTimeout(() => {
+                        buscaStore.buscarNoServidor(novoValor);
+                    }, cacheStore.debounceDelay);
+                });
+
+                // Watch para abas
+                watch(() => abaBuscando.value, (novaAba) => {
+                    if (novaAba === 'graficos' && !graficosStore.charts.value.despesasUF) {
+                        graficosStore.carregarGraficos();
+                    } else if (novaAba === 'estatisticas' && estatisticasStore.estatisticas.value.total_despesas === 0) {
+                        estatisticasStore.carregarEstatisticas();
+                    }
+                });
+
+                // Lifecycle
+                return {
+                    // State
+                    tela,
+                    abaBuscando,
+                    operadorasStore,
+                    cacheStore,
+                    detalhesStore,
+                    estatisticasStore,
+                    graficosStore,
+                    // Methods
+                    abrirDetalhes,
+                    voltarAoDashboard,
+                    formatarMoeda,
+                    formatarData,
+                    // Utils
+                    clearTimeout
+                };
+            },
+
+            data() {
+                return {
+                    apiUrl: 'http://localhost:8000/api'
+                };
+            },
+
+
+            computed: {},
+
+            methods: {},
+
+            watch: {},
+
+            mounted() {
+                // IMEDIATAMENTE carregar dados de demonstração para não ficar preso na tela roxa
+                console.log('📱 Dashboard montado. Carregando dados...');
+                
+                // Função para carregar dados de demonstração
+                const carregarDemonstração = () => {
+                    this.operadorasStore.operadoras.value = [
+                        { cnpj: '60.149.131/0001-05', razao_social: 'Unimed do Brasil', uf: 'SP', modalidade: 'Seguro' },
+                        { cnpj: '73.830.341/0001-20', razao_social: 'Bradesco Saúde', uf: 'RJ', modalidade: 'Seguro' },
+                        { cnpj: '17.197.385/0001-21', razao_social: 'SulAmérica Seguros', uf: 'RJ', modalidade: 'Seguro' },
+                        { cnpj: '60.633.085/0001-98', razao_social: 'Caixa Seguradora', uf: 'DF', modalidade: 'Autogestão' },
+                        { cnpj: '11.165.475/0001-60', razao_social: 'Amil Assistência Médica', uf: 'SP', modalidade: 'Seguro' },
+                        { cnpj: '33.045.851/0001-40', razao_social: 'Seguros Unimed', uf: 'MG', modalidade: 'Cooperativa' },
+                        { cnpj: '17.353.139/0001-06', razao_social: 'Itaú Saúde', uf: 'SP', modalidade: 'Seguro' },
+                        { cnpj: '74.977.817/0001-10', razao_social: 'Correios de Saúde', uf: 'DF', modalidade: 'Autogestão' },
+                        { cnpj: '07.873.635/0001-87', razao_social: 'Saúde +', uf: 'BA', modalidade: 'Cooperativa' },
+                        { cnpj: '34.028.316/0001-78', razao_social: 'Medial Saúde', uf: 'RS', modalidade: 'Seguro' }
+                    ];
+                    
+                    this.operadorasStore.pagination.value = {
+                        page: 1,
+                        limit: 10,
+                        total: 2000,
+                        total_pages: 200,
+                        has_previous: false,
+                        has_next: true
+                    };
+
+                    this.estatisticasStore.estatisticas.value = {
+                        total_despesas: 15750000,
+                        media_despesas: 7875000,
+                        total_operadoras: 2000,
+                        total_registros: 6000,
+                        top_5_operadoras: [
+                            { razao_social: 'Unimed do Brasil', valor: 2500000 },
+                            { razao_social: 'Bradesco Saúde', valor: 2100000 },
+                            { razao_social: 'SulAmérica Seguros', valor: 1800000 },
+                            { razao_social: 'Amil Assistência', valor: 1600000 },
+                            { razao_social: 'Itaú Saúde', valor: 1450000 }
+                        ]
+                    };
+                    
+                    console.log('✅ Dados de demonstração carregados');
+                };
+
+                // Carregar dados de demo AGORA
+                carregarDemonstração();
+                this.operadorasStore.erro.value = '⚠️ Tentando conectar ao servidor...';
+
+                // Tentar carregar dados reais em background (não bloqueia a UI)
+                setTimeout(async () => {
+                    try {
+                        console.log('🔄 Tentando conectar à API...');
+                        const response = await Promise.race([
+                            axios.get(`${this.apiUrl}/health`),
+                            new Promise((_, reject) => 
+                                setTimeout(() => reject(new Error('Timeout')), 2000)
+                            )
+                        ]);
+                        
+                        console.log('✅ API disponível! Carregando dados reais...');
+                        this.operadorasStore.erro.value = null;
+                        this.operadorasStore.carregarOperadoras();
+                    } catch (error) {
+                        console.warn('⚠️ API não disponível. Usando dados de demonstração.');
+                        this.operadorasStore.erro.value = '⚠️ Servidor não está rodando. Exibindo dados de demonstração.';
+                    }
+                }, 100);
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

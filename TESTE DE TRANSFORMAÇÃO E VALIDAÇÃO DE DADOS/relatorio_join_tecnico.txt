@@ -1,0 +1,142 @@
+================================================================================
+RELATÓRIO TÉCNICO - ESTRATÉGIA DE JOIN
+================================================================================
+
+PROBLEMA
+--------------------------------------------------------------------------------
+
+Integrar dados de despesas (consolidado_despesas.csv) com cadastro de 
+operadoras (Relatorio_cadop.csv) usando CNPJ como chave.
+
+Desafios:
+1. Registros em consolidado podem não existir no cadastro
+2. CNPJs podem aparecer múltiplas vezes no cadastro com dados diferentes
+3. Preservar rastreabilidade e permitir auditoria
+
+Tamanho estimado dos dados:
+- Consolidado: ~5000 registros
+- Cadastro: ~1100 operadoras
+- Operação: Executável em memória (~10-20MB)
+
+ESTRATÉGIAS CONSIDERADAS
+--------------------------------------------------------------------------------
+
+1. INNER JOIN (Rejeição de Desajustes)
+   ┌─────────────────────────────────────────────────────────────┐
+   │ Retorna apenas registros com match em ambas as tabelas    │
+   ├─────────────────────────────────────────────────────────────┤
+   │ Prós:                                                       │
+   │ ✓ Garante 100% integridade - só registros com dados      │
+   │ ✓ Resultado menor, fácil de processar                      │
+   │ ✓ Simples implementar                                      │
+   │                                                             │
+   │ Contras:                                                    │
+   │ ✗ Perde dados (até 5% do consolidado)                      │
+   │ ✗ Sem visibilidade de desajustes                           │
+   │ ✗ Difícil auditoria posterior                              │
+   │ ✗ Impossível investigar CNPJs faltantes                    │
+   └─────────────────────────────────────────────────────────────┘
+
+2. OUTER JOIN (Preservar Tudo com Nulos)
+   ┌─────────────────────────────────────────────────────────────┐
+   │ Retorna todos os registros (ambas as tabelas)             │
+   ├─────────────────────────────────────────────────────────────┤
+   │ Prós:                                                       │
+   │ ✓ Preserva todos os dados                                 │
+   │ ✓ Visibilidade total                                      │
+   │ ✓ Facilita auditoria                                      │
+   │                                                             │
+   │ Contras:                                                    │
+   │ ✗ Mais complexo de implementar                            │
+   │ ✗ Resultado duplica em tamanho                            │
+   │ ✗ Muitos nulos podem dificultar processamento             │
+   │ ✗ Operadoras sem despesas geram ruído                     │
+   └─────────────────────────────────────────────────────────────┘
+
+3. LEFT JOIN + Desajustes (✓ Escolhida)
+   ┌─────────────────────────────────────────────────────────────┐
+   │ LEFT JOIN + Registra inconsistências separadamente        │
+   ├─────────────────────────────────────────────────────────────┤
+   │ Prós:                                                       │
+   │ ✓ Preserva todos os registros consolidado                 │
+   │ ✓ Adiciona dados quando disponível                        │
+   │ ✓ Desajustes claros e auditáveis                          │
+   │ ✓ Match_Status permite filtrar facilmente                 │
+   │ ✓ Otimizado para caso de uso: análise de despesas        │
+   │ ✓ Tamanho controlado (uma linha por consolidado)          │
+   │ ✓ Nenhum dado duplicado                                    │
+   │                                                             │
+   │ Contras:                                                    │
+   │ ✗ Requer dois arquivos de saída                            │
+   │ ✗ Deve validar nulos em filtros                            │
+   │ ✗ Operadora não aparece se não tem despesas                │
+   └─────────────────────────────────────────────────────────────┘
+
+ESTRATÉGIA ESCOLHIDA: LEFT JOIN + DESAJUSTES
+--------------------------------------------------------------------------------
+
+JUSTIFICATIVA:
+
+1. Contexto do Problema
+   - Foco principal: análise de DESPESAS (consolidado_despesas.csv)
+   - Necessidade: enriquecer despesas com dados cadastrais
+   - Não é objetivo listar todas as operadoras cadastradas
+   - Foco em despesas, não em operadoras
+
+2. Vantagens Técnicas
+   - LEFT JOIN preserva cada despesa (linha pivô)
+   - Adiciona dados quando possível (Modalidade, UF, RegistroANS)
+   - Nenhuma duplicação de dados
+   - Uma linha por linha original (bom para agregações futuras)
+
+3. Vantagens Operacionais
+   - Match_Status permite filtros posteriores
+   - Desajustes relatados separadamente para auditoria
+   - Facilita decisões de negócio (ex: investigar CNPJs faltantes)
+   - Rastreabilidade completa
+
+4. Requisitos de Dados Atendidos
+   - Adiciona RegistroANS? Sim (quando disponível)
+   - Adiciona Modalidade? Sim (quando disponível)
+   - Adiciona UF? Sim (quando disponível)
+   - Trata CNPJs sem match? Sim (com Status)
+   - Trata CNPJs duplicados? Sim (usa primeiro, registra)
+
+5. Performance
+   - Consolidado: ~5000 registros → trivial em Python
+   - Cadastro: ~1100 operadoras → load completo em memória
+   - Lookup: O(1) via dict (CNPJ -> Operadora)
+   - Tempo total: <1 segundo
+   - Memória: ~10-20MB
+
+IMPLEMENTAÇÃO
+--------------------------------------------------------------------------------
+
+1. Carregar cadastro em dict (CNPJ -> Operadora)
+   └─ O(1) lookup
+   └─ Detectar duplicatas
+
+2. Iterar consolidado e fazer lookup
+   └─ Para cada CNPJ, buscar no dict
+   └─ Criar registro join com ou sem dados
+
+3. Exportar resultado
+   └─ CSV com todos os registros + Match_Status
+   └─ Relatório de desajustes
+
+4. Rastreabilidade
+   └─ Match_Status indica qualidade
+   └─ Arquivos separados para análise
+
+RESULTADOS ESPERADOS
+--------------------------------------------------------------------------------
+
+Consolidado: 5028 registros
+Cadastro: 1110 operadoras únicas
+Resultado: 5028 linhas
+
+Com Match: 0
+Sem Match: 5028
+Duplicatas: 0 CNPJs
+
+Taxa de Sucesso: 0.0%

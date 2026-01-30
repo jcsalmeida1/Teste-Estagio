@@ -1,0 +1,93 @@
+================================================================================
+RELATÓRIO DE VALIDAÇÃO DE DADOS
+================================================================================
+
+Data/Hora: 29/01/2026 09:23:47
+Arquivo: consolidado_despesas.csv
+Total de registros: 5028
+
+--------------------------------------------------------------------------------
+RESUMO
+--------------------------------------------------------------------------------
+✓ Registros VÁLIDOS: 0
+✗ Registros INVÁLIDOS: 0
+⚠ Registros em QUARENTENA (CNPJ inválido): 5028
+Taxa de sucesso: 0.00%
+
+--------------------------------------------------------------------------------
+REGISTROS VÁLIDOS (0)
+--------------------------------------------------------------------------------
+  Nenhum registro válido encontrado.
+
+--------------------------------------------------------------------------------
+REGISTROS INVÁLIDOS (0)
+--------------------------------------------------------------------------------
+  Nenhum registro inválido encontrado.
+
+--------------------------------------------------------------------------------
+REGISTROS EM QUARENTENA - CNPJ INVÁLIDO (5028)
+--------------------------------------------------------------------------------
+Esses registros têm CNPJ inválido mas outros dados podem ser válidos.
+Estratégia: ISOLAMENTO (Quarentena) - Veja README.md para detalhes.
+
+Linha 2:
+  CNPJ: 477
+  • CNPJ: CNPJ deve ter 14 dígitos (tem 3)
+  Razão Social: Provisão de Eventos/Sinistros a Liquidar para o SU...
+  Valor: R$ 560083569.85
+
+Linha 3:
+  CNPJ: 515
+  • CNPJ: CNPJ deve ter 14 dígitos (tem 3)
+  Razão Social: (-) Provisão para Perdas Sobre Créditos; Provisão ...
+  Valor: R$ 48678904.64
+
+Linha 4:
+  CNPJ: 515
+  • CNPJ: CNPJ deve ter 14 dígitos (tem 3)
+  Razão Social: Provisão para Remissão...
+  Valor: R$ 210400.0
+
+Linha 5:
+  CNPJ: 515
+  • CNPJ: CNPJ deve ter 14 dígitos (tem 3)
+  Razão Social: EVENTOS/ SINISTROS CONHECIDOS OU AVISADOS NO SISTE...
+  Valor: R$ 52937.850000000006
+
+Linha 6:
+  CNPJ: 515
+  • CNPJ: CNPJ deve ter 14 dígitos (tem 3)
+  Razão Social: PROVISÃO PARA IMPOSTO DE RENDA E CONTRIBUIÇÃO SOCI...
+  Valor: R$ 5453607.56
+
+Linha 7:
+  CNPJ: 515
+  • CNPJ: CNPJ deve ter 14 dígitos (tem 3)
+  Razão Social: EVENTOS/ SINISTROS CONHECIDOS OU AVISADOS -  REEMB...
+  Valor: R$ 2604831.9000000004
+
+Linha 8:
+  CNPJ: 515
+  • CNPJ: CNPJ deve ter 14 dígitos (tem 3)
+  Razão Social: PROVISÃO PARA PERDAS SOBRE CRÉDITOS; PROVISÃO PARA...
+  Valor: R$ 45218.0
+
+Linha 9:
+  CNPJ: 515
+  • CNPJ: CNPJ deve ter 14 dígitos (tem 3)
+  Razão Social: EVENTOS INDENIZÁVEIS LÍQUIDOS / SINISTROS RETIDOS;...
+  Valor: R$ 31419076.879999995
+
+Linha 10:
+  CNPJ: 515
+  • CNPJ: CNPJ deve ter 14 dígitos (tem 3)
+  Razão Social: Provisão para Eventos/Sinistros Ocorridos e Não Av...
+  Valor: R$ 4852728.279999999
+
+Linha 11:
+  CNPJ: 515
+  • CNPJ: CNPJ deve ter 14 dígitos (tem 3)
+  Razão Social: Provisão de Eventos/Sinistros a Liquidar para o SU...
+  Valor: R$ 22856324.880000003
+
+... e mais 5018 registros em quarentena

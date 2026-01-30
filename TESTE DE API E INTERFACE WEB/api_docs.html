@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - Despesas de Operadoras</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .quick-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn.secondary {
+            background: #f0f0f0;
+            color: #333;
+        }
+
+        .btn.secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .content {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .endpoint {
+            margin-bottom: 40px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .endpoint-header {
+            background: #f5f5f5;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .endpoint-header:hover {
+            background: #efefef;
+        }
+
+        .method {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 12px;
+            text-transform: uppercase;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .method.get {
+            background: #61affe;
+            color: white;
+        }
+
+        .method.post {
+            background: #49cc90;
+            color: white;
+        }
+
+        .method.put {
+            background: #fca130;
+            color: white;
+        }
+
+        .method.delete {
+            background: #f93e3e;
+            color: white;
+        }
+
+        .path {
+            font-family: 'Courier New', monospace;
+            color: #333;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        .endpoint-body {
+            padding: 20px;
+            background: white;
+            display: none;
+        }
+
+        .endpoint.open .endpoint-body {
+            display: block;
+        }
+
+        .section {
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        .param-list {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .param {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .param:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .param-name {
+            font-weight: 600;
+            color: #667eea;
+            font-family: 'Courier New', monospace;
+        }
+
+        .param-type {
+            color: #999;
+            font-size: 12px;
+        }
+
+        .param-desc {
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .response-example {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .response-code {
+            color: #ce9178;
+        }
+
+        .response-key {
+            color: #9cdcfe;
+        }
+
+        .response-string {
+            color: #ce9178;
+        }
+
+        .response-number {
+            color: #b5cea8;
+        }
+
+        .test-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .test-btn:hover {
+            background: #764ba2;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .status-200 {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .endpoint-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .path {
+                word-break: break-all;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 API de Despesas de Operadoras</h1>
+            <p>Documentação interativa dos endpoints da API</p>
+            
+            <div class="quick-links">
+                <a href="http://localhost:8000/docs" class="btn">📖 Swagger UI (Auto-Gerada)</a>
+                <a href="http://localhost:8000/redoc" class="btn secondary">🔍 ReDoc</a>
+                <a href="http://localhost:8000/openapi.json" class="btn secondary">📄 OpenAPI JSON</a>
+                <a href="/Postman_Collection_API_Operadoras.json" download class="btn secondary">📮 Postman Collection</a>
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- ENDPOINT 1: Health Check -->
+            <div class="endpoint" onclick="toggleEndpoint(event)">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/health</span>
+                    <span class="status-badge status-200">200 OK</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="section">
+                        <div class="section-title">Descrição</div>
+                        <p>Verifica se a API está funcionando. Pode ser usado como health check.</p>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">Resposta</div>
+                        <div class="response-example">
+{ <span class="response-key">"status"</span>: <span class="response-string">"ok"</span> }
+                        </div>
+                    </div>
+
+                    <button class="test-btn" onclick="testEndpoint('/api/health')">
+                        🧪 Testar Endpoint
+                    </button>
+                </div>
+            </div>
+
+            <!-- ENDPOINT 2: Listar Operadoras -->
+            <div class="endpoint" onclick="toggleEndpoint(event)">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/operadoras</span>
+                    <span class="status-badge status-200">200 OK</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="section">
+                        <div class="section-title">Descrição</div>
+                        <p>Lista todas as operadoras com paginação.</p>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">Parâmetros</div>
+                        <div class="param-list">
+                            <div class="param">
+                                <div class="param-name">page <span class="param-type">integer (query)</span></div>
+                                <div class="param-desc">Número da página (padrão: 1)</div>
+                            </div>
+                            <div class="param">
+                                <div class="param-name">limit <span class="param-type">integer (query)</span></div>
+                                <div class="param-desc">Quantidade por página (padrão: 10, máximo: 100)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">Exemplo de Requisição</div>
+                        <div class="response-example">
+GET /api/operadoras?page=1&limit=10
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">Resposta</div>
+                        <div class="response-example">
+{
+  <span class="response-key">"page"</span>: <span class="response-number">1</span>,
+  <span class="response-key">"limit"</span>: <span class="response-number">10</span>,
+  <span class="response-key">"total"</span>: <span class="response-number">2000</span>,
+  <span class="response-key">"total_pages"</span>: <span class="response-number">200</span>,
+  <span class="response-key">"data"</span>: [
+    {
+      <span class="response-key">"operadora_id"</span>: <span class="response-number">1</span>,
+      <span class="response-key">"cnpj"</span>: <span class="response-string">"60.149.131/0001-05"</span>,
+      <span class="response-key">"razao_social"</span>: <span class="response-string">"Unimed do Brasil"</span>,
+      <span class="response-key">"uf"</span>: <span class="response-string">"SP"</span>,
+      <span class="response-key">"modalidade"</span>: <span class="response-string">"Seguro"</span>
+    }
+  ]
+}
+                        </div>
+                    </div>
+
+                    <button class="test-btn" onclick="testEndpoint('/api/operadoras?page=1&limit=5')">
+                        🧪 Testar Endpoint
+                    </button>
+                </div>
+            </div>
+
+            <!-- ENDPOINT 3: Detalhes de Operadora -->
+            <div class="endpoint" onclick="toggleEndpoint(event)">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/operadoras/{cnpj}</span>
+                    <span class="status-badge status-200">200 OK</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="section">
+                        <div class="section-title">Descrição</div>
+                        <p>Retorna detalhes de uma operadora específica pelo CNPJ.</p>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">Parâmetros</div>
+                        <div class="param-list">
+                            <div class="param">
+                                <div class="param-name">cnpj <span class="param-type">string (path)</span></div>
+                                <div class="param-desc">CNPJ da operadora (ex: 60.149.131/0001-05)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">Exemplo de Requisição</div>
+                        <div class="response-example">
+GET /api/operadoras/60.149.131/0001-05
+                        </div>
+                    </div>
+
+                    <button class="test-btn" onclick="testEndpoint('/api/operadoras/60.149.131/0001-05')">
+                        🧪 Testar Endpoint
+                    </button>
+                </div>
+            </div>
+
+            <!-- ENDPOINT 4: Despesas de Operadora -->
+            <div class="endpoint" onclick="toggleEndpoint(event)">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/operadoras/{cnpj}/despesas</span>
+                    <span class="status-badge status-200">200 OK</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="section">
+                        <div class="section-title">Descrição</div>
+                        <p>Retorna histórico de despesas de uma operadora com filtros opcionais por ano e trimestre.</p>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">Parâmetros</div>
+                        <div class="param-list">
+                            <div class="param">
+                                <div class="param-name">cnpj <span class="param-type">string (path)</span></div>
+                                <div class="param-desc">CNPJ da operadora</div>
+                            </div>
+                            <div class="param">
+                                <div class="param-name">ano <span class="param-type">integer (query)</span></div>
+                                <div class="param-desc">Filtro por ano (opcional, ex: 2024)</div>
+                            </div>
+                            <div class="param">
+                                <div class="param-name">trimestre <span class="param-type">integer (query)</span></div>
+                                <div class="param-desc">Filtro por trimestre 1-3 (opcional)</div>
+                            </div>
+                            <div class="param">
+                                <div class="param-name">page <span class="param-type">integer (query)</span></div>
+                                <div class="param-desc">Número da página (padrão: 1)</div>
+                            </div>
+                            <div class="param">
+                                <div class="param-name">limit <span class="param-type">integer (query)</span></div>
+                                <div class="param-desc">Quantidade por página (padrão: 20)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">Exemplos de Requisição</div>
+                        <div class="response-example">
+GET /api/operadoras/60.149.131/0001-05/despesas
+GET /api/operadoras/60.149.131/0001-05/despesas?ano=2024
+GET /api/operadoras/60.149.131/0001-05/despesas?ano=2024&trimestre=1
+                        </div>
+                    </div>
+
+                    <button class="test-btn" onclick="testEndpoint('/api/operadoras/60.149.131/0001-05/despesas')">
+                        🧪 Testar Endpoint
+                    </button>
+                </div>
+            </div>
+
+            <!-- ENDPOINT 5: Estatísticas -->
+            <div class="endpoint" onclick="toggleEndpoint(event)">
+                <div class="endpoint-header">
+                    <span class="method get">GET</span>
+                    <span class="path">/api/estatisticas</span>
+                    <span class="status-badge status-200">200 OK</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="section">
+                        <div class="section-title">Descrição</div>
+                        <p>Retorna estatísticas agregadas: totais, médias, top 5 operadoras, distribuição por estado e por ano.</p>
+                    </div>
+
+                    <div class="section">
+                        <div class="section-title">Resposta</div>
+                        <div class="response-example">
+{
+  <span class="response-key">"total_despesas"</span>: <span class="response-number">15750000.50</span>,
+  <span class="response-key">"media_despesas"</span>: <span class="response-number">7875000.25</span>,
+  <span class="response-key">"quantidade_operadoras"</span>: <span class="response-number">2000</span>,
+  <span class="response-key">"quantidade_despesas"</span>: <span class="response-number">6000</span>,
+  <span class="response-key">"top_5_operadoras"</span>: [...],
+  <span class="response-key">"despesas_por_estado"</span>: [...],
+  <span class="response-key">"despesas_por_ano"</span>: [...]
+}
+                        </div>
+                    </div>
+
+                    <button class="test-btn" onclick="testEndpoint('/api/estatisticas')">
+                        🧪 Testar Endpoint
+                    </button>
+                </div>
+            </div>
+
+            <div class="footer">
+                <p>📚 Para documentação automática gerada pelo FastAPI, visite: <a href="http://localhost:8000/docs" style="color: #667eea; text-decoration: none;">http://localhost:8000/docs</a></p>
+                <p style="margin-top: 10px;">Última atualização: 29 de Janeiro de 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleEndpoint(event) {
+            const endpoint = event.currentTarget;
+            endpoint.classList.toggle('open');
+        }
+
+        async function testEndpoint(url) {
+            try {
+                const baseUrl = 'http://localhost:8000';
+                const fullUrl = baseUrl + url;
+                
+                const response = await fetch(fullUrl);
+                const data = await response.json();
+                
+                alert('✅ Sucesso!\n\n' + JSON.stringify(data, null, 2));
+                console.log('Response:', data);
+            } catch (error) {
+                alert('❌ Erro:\n\n' + error.message + '\n\nCertifique-se de que a API está rodando em http://localhost:8000');
+                console.error('Error:', error);
+            }
+        }
+
+        // Abrir primeiro endpoint por padrão
+        document.querySelector('.endpoint').classList.add('open');
+    </script>
+</body>
+</html>

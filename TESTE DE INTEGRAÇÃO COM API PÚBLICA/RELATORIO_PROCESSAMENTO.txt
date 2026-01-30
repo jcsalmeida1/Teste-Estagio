@@ -1,0 +1,5 @@
+Data: 2026-01-28 23:06:54
+Arquivos processados: 3
+Total de linhas: 2,113,924
+Registros com evento/sinistro: 260,767
+Valor total: R$ 1,191,194,523,482.56

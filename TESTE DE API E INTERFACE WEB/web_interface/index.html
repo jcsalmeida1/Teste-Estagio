@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Despesas - Operadoras</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        #app {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-box .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .stat-box .value {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .search-box input,
+        .search-box select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1em;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .search-box button {
+            padding: 10px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .search-box button:hover {
+            transform: scale(1.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        table thead {
+            background: #f5f5f5;
+        }
+
+        table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border-bottom: 2px solid #667eea;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pagination button:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .pagination button.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .pagination button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 20px;
+        }
+
+        .tabs button {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tabs button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tabs button:hover {
+            color: #667eea;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+            font-size: 1.2em;
+        }
+
+        .error {
+            background: #fee;
+            color: #c33;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #c33;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .detail-section {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .detail-section h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .detail-section p {
+            color: #666;
+            margin: 5px 0;
+        }
+
+        .currency {
+            color: #27ae60;
+            font-weight: 600;
+        }
+
+        .chart-container {
+            height: 300px;
+            margin: 20px 0;
+        }
+
+        .filter-section {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .filter-section h4 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="header">
+            <h1>📊 Dashboard de Despesas de Operadoras</h1>
+            <p>Visualize e analise dados de despesas de operadoras de planos de saúde</p>
+        </div>
+
+        <!-- SEÇÃO DE ESTATÍSTICAS GERAIS -->
+        <div class="card" style="margin-bottom: 30px;">
+            <div class="card-header">Estatísticas Gerais</div>
+            <div class="card-body">
+                <div v-if="carregandoEstatisticas" class="loading">Carregando estatísticas...</div>
+                <div v-else>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="label">Total de Despesas</div>
+                            <div class="value">{{ formatarMoeda(estatisticas.total_despesas) }}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">Média por Despesa</div>
+                            <div class="value">{{ formatarMoeda(estatisticas.media_despesas) }}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">Operadoras</div>
+                            <div class="value">{{ estatisticas.quantidade_operadoras }}</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="label">Total de Registros</div>
+                            <div class="value">{{ estatisticas.quantidade_despesas }}</div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 30px; color: #333;">Top 5 Operadoras por Despesa</h3>
+                    <table v-if="estatisticas.top_5_operadoras && estatisticas.top_5_operadoras.length > 0">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>CNPJ</th>
+                                <th>Razão Social</th>
+                                <th>UF</th>
+                                <th>Total de Despesas</th>
+                                <th>Quantidade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(op, idx) in estatisticas.top_5_operadoras" :key="idx">
+                                <td><strong>#{{ idx + 1 }}</strong></td>
+                                <td>{{ op.cnpj }}</td>
+                                <td>{{ op.razao_social }}</td>
+                                <td>{{ op.uf }}</td>
+                                <td class="currency">{{ formatarMoeda(op.total_despesas) }}</td>
+                                <td>{{ op.quantidade_despesas }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTAINER PRINCIPAL -->
+        <div class="container">
+            <!-- LADO ESQUERDO: LISTA DE OPERADORAS -->
+            <div class="card">
+                <div class="card-header">Operadoras</div>
+                <div class="card-body">
+                    <div class="search-box">
+                        <input v-model="filtros.busca" type="text" placeholder="Buscar CNPJ ou razão social...">
+                        <button @click="buscarOperadoras">Buscar</button>
+                    </div>
+
+                    <div v-if="carregandoOperadoras" class="loading">Carregando operadoras...</div>
+                    <div v-else-if="erro" class="error">{{ erro }}</div>
+                    <div v-else-if="operadoras.length === 0" class="no-data">Nenhuma operadora encontrada</div>
+                    <div v-else>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>CNPJ</th>
+                                    <th>Razão Social</th>
+                                    <th>UF</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="op in operadoras" :key="op.operadora_id">
+                                    <td>{{ op.cnpj }}</td>
+                                    <td>{{ op.razao_social }}</td>
+                                    <td>{{ op.uf }}</td>
+                                    <td>
+                                        <button @click="selecionarOperadora(op)" style="padding: 5px 10px; background: #667eea; color: white; border: none; border-radius: 3px; cursor: pointer;">Ver</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="pagination">
+                            <button @click="paginaAtual--" :disabled="paginaAtual === 1">← Anterior</button>
+                            <span style="padding: 8px 12px;">Página {{ paginaAtual }} de {{ totalPaginas }}</span>
+                            <button @click="paginaAtual++" :disabled="paginaAtual === totalPaginas">Próxima →</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LADO DIREITO: DETALHES E DESPESAS -->
+            <div class="card">
+                <div class="card-header">
+                    <span v-if="operadoraSelecionada">{{ operadoraSelecionada.razao_social }}</span>
+                    <span v-else>Selecione uma operadora</span>
+                </div>
+                <div class="card-body">
+                    <div v-if="!operadoraSelecionada" class="no-data">Selecione uma operadora na lista para visualizar detalhes</div>
+                    <div v-else>
+                        <div class="tabs">
+                            <button :class="{ active: abaDespesas === 'detalhes' }" @click="abaDespesas = 'detalhes'">Detalhes</button>
+                            <button :class="{ active: abaDespesas === 'despesas' }" @click="abaDespesas = 'despesas'">Despesas</button>
+                        </div>
+
+                        <!-- TAB: DETALHES -->
+                        <div v-if="abaDespesas === 'detalhes'">
+                            <div class="detail-section">
+                                <h3>Informações Gerais</h3>
+                                <p><strong>CNPJ:</strong> {{ operadoraSelecionada.cnpj }}</p>
+                                <p><strong>Razão Social:</strong> {{ operadoraSelecionada.razao_social }}</p>
+                                <p><strong>Modalidade:</strong> {{ operadoraSelecionada.modalidade || 'N/A' }}</p>
+                                <p><strong>UF:</strong> {{ operadoraSelecionada.uf }}</p>
+                                <p><strong>Data de Registro:</strong> {{ formatarData(operadoraSelecionada.data_criacao) }}</p>
+                            </div>
+
+                            <div v-if="detalhesOperadora" class="detail-section">
+                                <h3>Estatísticas da Operadora</h3>
+                                <p><strong>Total de Despesas:</strong> <span class="currency">{{ formatarMoeda(detalhesOperadora.estatisticas?.total_gasto) }}</span></p>
+                                <p><strong>Quantidade de Registros:</strong> {{ detalhesOperadora.estatisticas?.total_despesas }}</p>
+                                <p><strong>Média de Despesa:</strong> <span class="currency">{{ formatarMoeda(detalhesOperadora.estatisticas?.media_despesa) }}</span></p>
+                                <p><strong>Menor Despesa:</strong> <span class="currency">{{ formatarMoeda(detalhesOperadora.estatisticas?.menor_despesa) }}</span></p>
+                                <p><strong>Maior Despesa:</strong> <span class="currency">{{ formatarMoeda(detalhesOperadora.estatisticas?.maior_despesa) }}</span></p>
+                            </div>
+                        </div>
+
+                        <!-- TAB: DESPESAS -->
+                        <div v-if="abaDespesas === 'despesas'">
+                            <div class="filter-section">
+                                <h4>Filtros</h4>
+                                <div class="search-box" style="margin-bottom: 0;">
+                                    <input v-model.number="filtrosDespesas.ano" type="number" placeholder="Ano">
+                                    <select v-model.number="filtrosDespesas.trimestre">
+                                        <option value="">Todos os trimestres</option>
+                                        <option value="1">1º Trimestre</option>
+                                        <option value="2">2º Trimestre</option>
+                                        <option value="3">3º Trimestre</option>
+                                    </select>
+                                    <button @click="buscarDespesas">Filtrar</button>
+                                </div>
+                            </div>
+
+                            <div v-if="carregandoDespesas" class="loading">Carregando despesas...</div>
+                            <div v-else-if="despesasOperadora.length === 0" class="no-data">Nenhuma despesa encontrada</div>
+                            <div v-else>
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Ano</th>
+                                            <th>Trimestre</th>
+                                            <th>Descrição</th>
+                                            <th>Valor</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr v-for="desp in despesasOperadora" :key="desp.despesa_id">
+                                            <td>{{ desp.ano }}</td>
+                                            <td>{{ desp.trimestre }}º</td>
+                                            <td>{{ desp.descricao_despesa }}</td>
+                                            <td class="currency">{{ formatarMoeda(desp.valor_despesas) }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <div class="pagination">
+                                    <button @click="paginaDespesasAtual--" :disabled="paginaDespesasAtual === 1">← Anterior</button>
+                                    <span style="padding: 8px 12px;">Página {{ paginaDespesasAtual }} de {{ totalPaginasDespesas }}</span>
+                                    <button @click="paginaDespesasAtual++" :disabled="paginaDespesasAtual === totalPaginasDespesas">Próxima →</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createApp, ref, computed, watch, onMounted } = Vue;
+
+        createApp({
+            setup() {
+                // Estado
+                const operadoras = ref([]);
+                const operadoraSelecionada = ref(null);
+                const detalhesOperadora = ref(null);
+                const despesasOperadora = ref([]);
+                const estatisticas = ref({
+                    total_despesas: 0,
+                    media_despesas: 0,
+                    quantidade_operadoras: 0,
+                    quantidade_despesas: 0,
+                    top_5_operadoras: []
+                });
+
+                const paginaAtual = ref(1);
+                const totalPaginas = ref(1);
+                const paginaDespesasAtual = ref(1);
+                const totalPaginasDespesas = ref(1);
+
+                const carregandoOperadoras = ref(false);
+                const carregandoDespesas = ref(false);
+                const carregandoEstatisticas = ref(false);
+                const erro = ref(null);
+
+                const abaDespesas = ref('detalhes');
+                
+                const filtros = ref({
+                    busca: ''
+                });
+
+                const filtrosDespesas = ref({
+                    ano: null,
+                    trimestre: null
+                });
+
+                const apiUrl = "http://localhost:8000";
+
+                // Métodos
+                const buscarOperadoras = async () => {
+                    carregandoOperadoras.value = true;
+                    erro.value = null;
+                    try {
+                        const response = await axios.get(`${apiUrl}/api/operadoras`, {
+                            params: {
+                                page: paginaAtual.value,
+                                limit: 10
+                            }
+                        });
+                        operadoras.value = response.data.data;
+                        totalPaginas.value = response.data.total_pages;
+                    } catch (e) {
+                        erro.value = `Erro ao buscar operadoras: ${e.message}`;
+                        console.error(e);
+                    } finally {
+                        carregandoOperadoras.value = false;
+                    }
+                };
+
+                const selecionarOperadora = async (op) => {
+                    operadoraSelecionada.value = op;
+                    paginaDespesasAtual.value = 1;
+                    filtrosDespesas.value.ano = null;
+                    filtrosDespesas.value.trimestre = null;
+                    
+                    // Buscar detalhes
+                    try {
+                        const response = await axios.get(`${apiUrl}/api/operadoras/${op.cnpj}`);
+                        detalhesOperadora.value = response.data;
+                    } catch (e) {
+                        console.error(e);
+                    }
+                    
+                    await buscarDespesas();
+                };
+
+                const buscarDespesas = async () => {
+                    if (!operadoraSelecionada.value) return;
+                    
+                    carregandoDespesas.value = true;
+                    try {
+                        const response = await axios.get(
+                            `${apiUrl}/api/operadoras/${operadoraSelecionada.value.cnpj}/despesas`,
+                            {
+                                params: {
+                                    page: paginaDespesasAtual.value,
+                                    limit: 20,
+                                    ano: filtrosDespesas.value.ano || undefined,
+                                    trimestre: filtrosDespesas.value.trimestre || undefined
+                                }
+                            }
+                        );
+                        despesasOperadora.value = response.data.despesas;
+                        totalPaginasDespesas.value = response.data.total_pages;
+                    } catch (e) {
+                        console.error(e);
+                    } finally {
+                        carregandoDespesas.value = false;
+                    }
+                };
+
+                const buscarEstatisticas = async () => {
+                    carregandoEstatisticas.value = true;
+                    try {
+                        const response = await axios.get(`${apiUrl}/api/estatisticas`);
+                        estatisticas.value = response.data;
+                    } catch (e) {
+                        console.error(e);
+                    } finally {
+                        carregandoEstatisticas.value = false;
+                    }
+                };
+
+                const formatarMoeda = (valor) => {
+                    if (!valor && valor !== 0) return "N/A";
+                    return new Intl.NumberFormat('pt-BR', {
+                        style: 'currency',
+                        currency: 'BRL'
+                    }).format(valor);
+                };
+
+                const formatarData = (data) => {
+                    if (!data) return "N/A";
+                    return new Date(data).toLocaleDateString('pt-BR');
+                };
+
+                // Watchers
+                watch(paginaAtual, () => {
+                    buscarOperadoras();
+                });
+
+                watch(paginaDespesasAtual, () => {
+                    buscarDespesas();
+                });
+
+                // Lifecycle
+                onMounted(() => {
+                    buscarOperadoras();
+                    buscarEstatisticas();
+                });
+
+                return {
+                    operadoras,
+                    operadoraSelecionada,
+                    detalhesOperadora,
+                    despesasOperadora,
+                    estatisticas,
+                    paginaAtual,
+                    totalPaginas,
+                    paginaDespesasAtual,
+                    totalPaginasDespesas,
+                    carregandoOperadoras,
+                    carregandoDespesas,
+                    carregandoEstatisticas,
+                    erro,
+                    abaDespesas,
+                    filtros,
+                    filtrosDespesas,
+                    buscarOperadoras,
+                    selecionarOperadora,
+                    buscarDespesas,
+                    formatarMoeda,
+                    formatarData
+                };
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>

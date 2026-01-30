@@ -1,0 +1,347 @@
+2026-01-28 23:13:46,005 - [INFO] ================================================================================
+2026-01-28 23:13:46,005 - [INFO] INICIANDO CONSOLIDACAO DE TRIMESTRES
+2026-01-28 23:13:46,006 - [INFO] ================================================================================
+2026-01-28 23:13:54,756 - [INFO] Processando 1T2025: 705,390 linhas bruto
+2026-01-28 23:13:54,756 - [ERROR] Erro ao processar c:\Users\jcdet\Documents\Teste Estagio v2.0\1T2025.csv: too many values to unpack (expected 2)
+2026-01-28 23:14:03,008 - [INFO] Processando 2T2025: 696,591 linhas bruto
+2026-01-28 23:14:03,016 - [ERROR] Erro ao processar c:\Users\jcdet\Documents\Teste Estagio v2.0\2T2025.csv: too many values to unpack (expected 2)
+2026-01-28 23:14:11,475 - [INFO] Processando 3T2025: 711,943 linhas bruto
+2026-01-28 23:14:11,476 - [ERROR] Erro ao processar c:\Users\jcdet\Documents\Teste Estagio v2.0\3T2025.csv: too many values to unpack (expected 2)
+2026-01-28 23:14:11,597 - [ERROR] Nenhum arquivo de trimestre encontrado!
+2026-01-28 23:14:11,599 - [ERROR] DataFrame consolidado está vazio!
+2026-01-28 23:14:43,103 - [INFO] ================================================================================
+2026-01-28 23:14:43,103 - [INFO] INICIANDO CONSOLIDACAO DE TRIMESTRES
+2026-01-28 23:14:43,104 - [INFO] ================================================================================
+2026-01-28 23:14:51,679 - [INFO] Processando 1T2025: 705,390 linhas bruto
+2026-01-28 23:23:51,191 - [INFO] ================================================================================
+2026-01-28 23:23:51,192 - [INFO] INICIANDO CONSOLIDAÇÃO DE DESPESAS
+2026-01-28 23:23:51,192 - [INFO] ================================================================================
+2026-01-28 23:23:51,192 - [INFO] 
+Processando: 1T2025 (1T2025.csv)
+2026-01-28 23:23:51,228 - [INFO]   Encoding: utf-8
+2026-01-28 23:23:52,556 - [WARNING] T1/2025: 763 valores negativos detectados
+2026-01-28 23:23:52,561 - [WARNING] T1/2025: 1736 valores zerados detectados
+2026-01-28 23:23:52,611 - [INFO]   Chunk 1: 6,124 sinistros | R$ 24,345,792,021.37
+2026-01-28 23:23:53,738 - [WARNING] T1/2025: 722 valores negativos detectados
+2026-01-28 23:23:53,749 - [WARNING] T1/2025: 1761 valores zerados detectados
+2026-01-28 23:23:53,789 - [INFO]   Chunk 2: 5,812 sinistros | R$ 20,893,545,267.58
+2026-01-28 23:23:55,117 - [WARNING] T1/2025: 871 valores negativos detectados
+2026-01-28 23:23:55,123 - [WARNING] T1/2025: 1488 valores zerados detectados
+2026-01-28 23:23:55,171 - [INFO]   Chunk 3: 5,901 sinistros | R$ 97,719,729,231.49
+2026-01-28 23:23:56,400 - [WARNING] T1/2025: 408 valores negativos detectados
+2026-01-28 23:23:56,411 - [WARNING] T1/2025: 4075 valores zerados detectados
+2026-01-28 23:23:56,450 - [INFO]   Chunk 4: 6,127 sinistros | R$ 6,345,932,440.39
+2026-01-28 23:23:57,681 - [WARNING] T1/2025: 511 valores negativos detectados
+2026-01-28 23:23:57,693 - [WARNING] T1/2025: 3644 valores zerados detectados
+2026-01-28 23:23:57,739 - [INFO]   Chunk 5: 5,834 sinistros | R$ 4,775,081,507.29
+2026-01-28 23:23:58,760 - [WARNING] T1/2025: 671 valores negativos detectados
+2026-01-28 23:23:58,767 - [WARNING] T1/2025: 3674 valores zerados detectados
+2026-01-28 23:23:58,810 - [INFO]   Chunk 6: 6,536 sinistros | R$ 6,599,169,618.03
+2026-01-28 23:23:59,995 - [WARNING] T1/2025: 672 valores negativos detectados
+2026-01-28 23:24:00,006 - [WARNING] T1/2025: 2047 valores zerados detectados
+2026-01-28 23:24:00,059 - [INFO]   Chunk 7: 6,230 sinistros | R$ 15,518,837,037.88
+2026-01-28 23:24:01,177 - [WARNING] T1/2025: 851 valores negativos detectados
+2026-01-28 23:24:01,180 - [WARNING] T1/2025: 1032 valores zerados detectados
+2026-01-28 23:24:01,231 - [INFO]   Chunk 8: 5,445 sinistros | R$ 61,300,134,773.68
+2026-01-28 23:24:02,359 - [WARNING] T1/2025: 612 valores negativos detectados
+2026-01-28 23:24:02,370 - [WARNING] T1/2025: 2376 valores zerados detectados
+2026-01-28 23:24:02,409 - [INFO]   Chunk 9: 6,352 sinistros | R$ 36,761,808,004.75
+2026-01-28 23:24:03,471 - [WARNING] T1/2025: 370 valores negativos detectados
+2026-01-28 23:24:03,480 - [WARNING] T1/2025: 4098 valores zerados detectados
+2026-01-28 23:24:03,528 - [INFO]   Chunk 10: 6,741 sinistros | R$ 18,742,899,343.18
+2026-01-28 23:24:04,601 - [WARNING] T1/2025: 355 valores negativos detectados
+2026-01-28 23:24:04,608 - [WARNING] T1/2025: 4395 valores zerados detectados
+2026-01-28 23:24:04,651 - [INFO]   Chunk 11: 6,249 sinistros | R$ 11,358,107,629.56
+2026-01-28 23:24:05,687 - [WARNING] T1/2025: 298 valores negativos detectados
+2026-01-28 23:24:05,696 - [WARNING] T1/2025: 5470 valores zerados detectados
+2026-01-28 23:24:05,725 - [INFO]   Chunk 12: 6,987 sinistros | R$ 7,015,367,235.89
+2026-01-28 23:24:06,771 - [WARNING] T1/2025: 757 valores negativos detectados
+2026-01-28 23:24:06,780 - [WARNING] T1/2025: 1606 valores zerados detectados
+2026-01-28 23:24:06,816 - [INFO]   Chunk 13: 6,224 sinistros | R$ 54,963,787,575.34
+2026-01-28 23:24:07,984 - [WARNING] T1/2025: 616 valores negativos detectados
+2026-01-28 23:24:07,990 - [WARNING] T1/2025: 2569 valores zerados detectados
+2026-01-28 23:24:08,024 - [INFO]   Chunk 14: 6,142 sinistros | R$ 22,580,490,719.86
+2026-01-28 23:24:08,188 - [WARNING] T1/2025: 67 valores negativos detectados
+2026-01-28 23:24:08,195 - [WARNING] T1/2025: 278 valores zerados detectados
+2026-01-28 23:24:08,212 - [INFO]   Chunk 15: 700 sinistros | R$ 244,279,259.37
+2026-01-28 23:24:08,213 - [INFO]   [RESUMO T1/2025] 87,404 linhas | R$ 389,164,961,665.66
+2026-01-28 23:24:08,214 - [INFO] 
+Processando: 2T2025 (2T2025.csv)
+2026-01-28 23:24:08,232 - [INFO]   Encoding: utf-8
+2026-01-28 23:24:09,294 - [WARNING] T2/2025: 535 valores negativos detectados
+2026-01-28 23:24:09,301 - [WARNING] T2/2025: 3761 valores zerados detectados
+2026-01-28 23:24:09,368 - [INFO]   Chunk 1: 6,544 sinistros | R$ 52,627,141,614.97
+2026-01-28 23:24:10,593 - [WARNING] T2/2025: 724 valores negativos detectados
+2026-01-28 23:24:10,601 - [WARNING] T2/2025: 1715 valores zerados detectados
+2026-01-28 23:24:10,694 - [INFO]   Chunk 2: 5,639 sinistros | R$ 40,678,160,054.70
+2026-01-28 23:24:12,245 - [WARNING] T2/2025: 723 valores negativos detectados
+2026-01-28 23:24:12,255 - [WARNING] T2/2025: 2229 valores zerados detectados
+2026-01-28 23:24:12,320 - [INFO]   Chunk 3: 5,619 sinistros | R$ 17,779,972,590.35
+2026-01-28 23:24:13,546 - [WARNING] T2/2025: 594 valores negativos detectados
+2026-01-28 23:24:13,559 - [WARNING] T2/2025: 2749 valores zerados detectados
+2026-01-28 23:24:13,625 - [INFO]   Chunk 4: 6,011 sinistros | R$ 16,601,236,952.42
+2026-01-28 23:24:15,755 - [WARNING] T2/2025: 301 valores negativos detectados
+2026-01-28 23:24:15,772 - [WARNING] T2/2025: 5400 valores zerados detectados
+2026-01-28 23:24:15,823 - [INFO]   Chunk 5: 6,827 sinistros | R$ 2,954,582,246.47
+2026-01-28 23:24:17,402 - [WARNING] T2/2025: 565 valores negativos detectados
+2026-01-28 23:24:17,412 - [WARNING] T2/2025: 3404 valores zerados detectados
+2026-01-28 23:24:17,457 - [INFO]   Chunk 6: 6,094 sinistros | R$ 7,783,064,157.07
+2026-01-28 23:24:18,540 - [WARNING] T2/2025: 596 valores negativos detectados
+2026-01-28 23:24:18,551 - [WARNING] T2/2025: 2738 valores zerados detectados
+2026-01-28 23:24:18,599 - [INFO]   Chunk 7: 5,895 sinistros | R$ 13,144,914,840.71
+2026-01-28 23:24:19,716 - [WARNING] T2/2025: 838 valores negativos detectados
+2026-01-28 23:24:19,727 - [WARNING] T2/2025: 1601 valores zerados detectados
+2026-01-28 23:24:19,803 - [INFO]   Chunk 8: 5,889 sinistros | R$ 42,386,852,427.45
+2026-01-28 23:24:20,943 - [WARNING] T2/2025: 717 valores negativos detectados
+2026-01-28 23:24:20,950 - [WARNING] T2/2025: 1964 valores zerados detectados
+2026-01-28 23:24:20,996 - [INFO]   Chunk 9: 6,195 sinistros | R$ 50,432,030,995.32
+2026-01-28 23:24:22,084 - [WARNING] T2/2025: 690 valores negativos detectados
+2026-01-28 23:24:22,096 - [WARNING] T2/2025: 1873 valores zerados detectados
+2026-01-28 23:24:22,176 - [INFO]   Chunk 10: 5,742 sinistros | R$ 45,224,426,903.81
+2026-01-28 23:24:23,459 - [WARNING] T2/2025: 635 valores negativos detectados
+2026-01-28 23:24:23,466 - [WARNING] T2/2025: 1981 valores zerados detectados
+2026-01-28 23:24:23,541 - [INFO]   Chunk 11: 6,458 sinistros | R$ 38,970,359,954.40
+2026-01-28 23:24:24,641 - [WARNING] T2/2025: 695 valores negativos detectados
+2026-01-28 23:24:24,657 - [WARNING] T2/2025: 2427 valores zerados detectados
+2026-01-28 23:24:24,764 - [INFO]   Chunk 12: 6,317 sinistros | R$ 30,946,424,961.80
+2026-01-28 23:24:26,005 - [WARNING] T2/2025: 695 valores negativos detectados
+2026-01-28 23:24:26,013 - [WARNING] T2/2025: 1427 valores zerados detectados
+2026-01-28 23:24:26,068 - [INFO]   Chunk 13: 5,852 sinistros | R$ 23,464,282,684.92
+2026-01-28 23:24:27,041 - [WARNING] T2/2025: 301 valores negativos detectados
+2026-01-28 23:24:27,057 - [WARNING] T2/2025: 4546 valores zerados detectados
+2026-01-28 23:24:27,125 - [INFO]   Chunk 14: 6,377 sinistros | R$ 30,301,347,920.93
+2026-01-28 23:24:27,126 - [INFO]   [RESUMO T2/2025] 85,459 linhas | R$ 413,294,798,305.32
+2026-01-28 23:24:27,133 - [INFO] 
+Processando: 3T2025 (3T2025.csv)
+2026-01-28 23:24:27,139 - [INFO]   Encoding: utf-8
+2026-01-28 23:24:28,286 - [WARNING] T3/2025: 774 valores negativos detectados
+2026-01-28 23:24:28,300 - [WARNING] T3/2025: 1890 valores zerados detectados
+2026-01-28 23:24:28,349 - [INFO]   Chunk 1: 6,256 sinistros | R$ 55,412,182,478.68
+2026-01-28 23:24:29,667 - [WARNING] T3/2025: 594 valores negativos detectados
+2026-01-28 23:24:29,673 - [WARNING] T3/2025: 2864 valores zerados detectados
+2026-01-28 23:24:29,740 - [INFO]   Chunk 2: 5,959 sinistros | R$ 20,455,479,928.63
+2026-01-28 23:24:31,030 - [WARNING] T3/2025: 644 valores negativos detectados
+2026-01-28 23:24:31,037 - [WARNING] T3/2025: 3626 valores zerados detectados
+2026-01-28 23:24:31,086 - [INFO]   Chunk 3: 6,424 sinistros | R$ 6,934,923,873.76
+2026-01-28 23:24:32,145 - [WARNING] T3/2025: 642 valores negativos detectados
+2026-01-28 23:24:32,151 - [WARNING] T3/2025: 2292 valores zerados detectados
+2026-01-28 23:24:32,204 - [INFO]   Chunk 4: 5,338 sinistros | R$ 9,476,380,940.89
+2026-01-28 23:24:33,383 - [WARNING] T3/2025: 807 valores negativos detectados
+2026-01-28 23:24:33,392 - [WARNING] T3/2025: 1741 valores zerados detectados
+2026-01-28 23:24:33,441 - [INFO]   Chunk 5: 6,131 sinistros | R$ 27,762,061,560.12
+2026-01-28 23:24:34,496 - [WARNING] T3/2025: 792 valores negativos detectados
+2026-01-28 23:24:34,507 - [WARNING] T3/2025: 1573 valores zerados detectados
+2026-01-28 23:24:34,554 - [INFO]   Chunk 6: 5,805 sinistros | R$ 26,117,230,598.28
+2026-01-28 23:24:35,719 - [WARNING] T3/2025: 623 valores negativos detectados
+2026-01-28 23:24:35,727 - [WARNING] T3/2025: 1882 valores zerados detectados
+2026-01-28 23:24:35,773 - [INFO]   Chunk 7: 5,622 sinistros | R$ 118,611,824,212.55
+2026-01-28 23:24:36,855 - [WARNING] T3/2025: 677 valores negativos detectados
+2026-01-28 23:24:36,860 - [WARNING] T3/2025: 2031 valores zerados detectados
+2026-01-28 23:24:36,916 - [INFO]   Chunk 8: 5,760 sinistros | R$ 15,530,496,127.40
+2026-01-28 23:24:38,035 - [WARNING] T3/2025: 540 valores negativos detectados
+2026-01-28 23:24:38,042 - [WARNING] T3/2025: 2841 valores zerados detectados
+2026-01-28 23:24:38,100 - [INFO]   Chunk 9: 6,314 sinistros | R$ 14,029,402,257.89
+2026-01-28 23:24:39,224 - [WARNING] T3/2025: 833 valores negativos detectados
+2026-01-28 23:24:39,234 - [WARNING] T3/2025: 1932 valores zerados detectados
+2026-01-28 23:24:39,284 - [INFO]   Chunk 10: 6,380 sinistros | R$ 31,207,268,951.09
+2026-01-28 23:24:40,378 - [WARNING] T3/2025: 526 valores negativos detectados
+2026-01-28 23:24:40,386 - [WARNING] T3/2025: 3596 valores zerados detectados
+2026-01-28 23:24:40,435 - [INFO]   Chunk 11: 6,660 sinistros | R$ 48,049,638,680.08
+2026-01-28 23:24:41,506 - [WARNING] T3/2025: 639 valores negativos detectados
+2026-01-28 23:24:41,516 - [WARNING] T3/2025: 2829 valores zerados detectados
+2026-01-28 23:24:41,569 - [INFO]   Chunk 12: 6,761 sinistros | R$ 33,438,848,822.78
+2026-01-28 23:24:42,848 - [WARNING] T3/2025: 459 valores negativos detectados
+2026-01-28 23:24:42,862 - [WARNING] T3/2025: 4150 valores zerados detectados
+2026-01-28 23:24:42,911 - [INFO]   Chunk 13: 6,405 sinistros | R$ 5,507,363,344.50
+2026-01-28 23:24:43,935 - [WARNING] T3/2025: 283 valores negativos detectados
+2026-01-28 23:24:43,949 - [WARNING] T3/2025: 5246 valores zerados detectados
+2026-01-28 23:24:43,980 - [INFO]   Chunk 14: 6,536 sinistros | R$ 4,690,438,534.80
+2026-01-28 23:24:44,230 - [WARNING] T3/2025: 68 valores negativos detectados
+2026-01-28 23:24:44,234 - [WARNING] T3/2025: 1250 valores zerados detectados
+2026-01-28 23:24:44,259 - [INFO]   Chunk 15: 1,553 sinistros | R$ 2,016,651,478.66
+2026-01-28 23:24:44,260 - [INFO]   [RESUMO T3/2025] 87,904 linhas | R$ 419,240,191,790.11
+2026-01-28 23:24:44,278 - [INFO] 
+Total de registros consolidados: 5028
+2026-01-28 23:24:44,701 - [WARNING] Detectados 744 REG_ANS com razões sociais diferentes
+2026-01-28 23:24:44,704 - [INFO] CNPJs com razões sociais diferentes: 744
+2026-01-28 23:24:44,706 - [INFO] 
+Gerando CSV final: consolidado_despesas.csv
+2026-01-28 23:24:44,861 - [INFO] CSV salvo: c:\Users\jcdet\Documents\Teste Estagio v2.0\consolidados\consolidado_despesas.csv
+2026-01-28 23:24:44,861 - [INFO] Total de linhas: 5028
+2026-01-28 23:24:44,862 - [INFO] Valor total: R$ 1,221,699,951,761.09
+2026-01-28 23:24:44,863 - [INFO] 
+Gerando relatório de inconsistências: relatorio_inconsistencias.txt
+2026-01-28 23:25:03,307 - [INFO] ================================================================================
+2026-01-28 23:25:03,308 - [INFO] INICIANDO CONSOLIDAÇÃO DE DESPESAS
+2026-01-28 23:25:03,308 - [INFO] ================================================================================
+2026-01-28 23:25:03,309 - [INFO] 
+Processando: 1T2025 (1T2025.csv)
+2026-01-28 23:25:03,330 - [INFO]   Encoding: utf-8
+2026-01-28 23:25:04,406 - [WARNING] T1/2025: 763 valores negativos detectados
+2026-01-28 23:25:04,415 - [WARNING] T1/2025: 1736 valores zerados detectados
+2026-01-28 23:25:04,453 - [INFO]   Chunk 1: 6,124 sinistros | R$ 24,345,792,021.37
+2026-01-28 23:25:05,500 - [WARNING] T1/2025: 722 valores negativos detectados
+2026-01-28 23:25:05,509 - [WARNING] T1/2025: 1761 valores zerados detectados
+2026-01-28 23:25:05,547 - [INFO]   Chunk 2: 5,812 sinistros | R$ 20,893,545,267.58
+2026-01-28 23:25:06,607 - [WARNING] T1/2025: 871 valores negativos detectados
+2026-01-28 23:25:06,613 - [WARNING] T1/2025: 1488 valores zerados detectados
+2026-01-28 23:25:06,657 - [INFO]   Chunk 3: 5,901 sinistros | R$ 97,719,729,231.49
+2026-01-28 23:25:07,764 - [WARNING] T1/2025: 408 valores negativos detectados
+2026-01-28 23:25:07,774 - [WARNING] T1/2025: 4075 valores zerados detectados
+2026-01-28 23:25:07,798 - [INFO]   Chunk 4: 6,127 sinistros | R$ 6,345,932,440.39
+2026-01-28 23:25:08,812 - [WARNING] T1/2025: 511 valores negativos detectados
+2026-01-28 23:25:08,822 - [WARNING] T1/2025: 3644 valores zerados detectados
+2026-01-28 23:25:08,856 - [INFO]   Chunk 5: 5,834 sinistros | R$ 4,775,081,507.29
+2026-01-28 23:25:09,864 - [WARNING] T1/2025: 671 valores negativos detectados
+2026-01-28 23:25:09,878 - [WARNING] T1/2025: 3674 valores zerados detectados
+2026-01-28 23:25:09,940 - [INFO]   Chunk 6: 6,536 sinistros | R$ 6,599,169,618.03
+2026-01-28 23:25:11,297 - [WARNING] T1/2025: 672 valores negativos detectados
+2026-01-28 23:25:11,307 - [WARNING] T1/2025: 2047 valores zerados detectados
+2026-01-28 23:25:11,342 - [INFO]   Chunk 7: 6,230 sinistros | R$ 15,518,837,037.88
+2026-01-28 23:25:12,389 - [WARNING] T1/2025: 851 valores negativos detectados
+2026-01-28 23:25:12,407 - [WARNING] T1/2025: 1032 valores zerados detectados
+2026-01-28 23:25:12,481 - [INFO]   Chunk 8: 5,445 sinistros | R$ 61,300,134,773.68
+2026-01-28 23:25:13,624 - [WARNING] T1/2025: 612 valores negativos detectados
+2026-01-28 23:25:13,634 - [WARNING] T1/2025: 2376 valores zerados detectados
+2026-01-28 23:25:13,664 - [INFO]   Chunk 9: 6,352 sinistros | R$ 36,761,808,004.75
+2026-01-28 23:25:14,748 - [WARNING] T1/2025: 370 valores negativos detectados
+2026-01-28 23:25:14,756 - [WARNING] T1/2025: 4098 valores zerados detectados
+2026-01-28 23:25:14,797 - [INFO]   Chunk 10: 6,741 sinistros | R$ 18,742,899,343.18
+2026-01-28 23:25:15,864 - [WARNING] T1/2025: 355 valores negativos detectados
+2026-01-28 23:25:15,884 - [WARNING] T1/2025: 4395 valores zerados detectados
+2026-01-28 23:25:15,940 - [INFO]   Chunk 11: 6,249 sinistros | R$ 11,358,107,629.56
+2026-01-28 23:25:17,151 - [WARNING] T1/2025: 298 valores negativos detectados
+2026-01-28 23:25:17,163 - [WARNING] T1/2025: 5470 valores zerados detectados
+2026-01-28 23:25:17,196 - [INFO]   Chunk 12: 6,987 sinistros | R$ 7,015,367,235.89
+2026-01-28 23:25:18,280 - [WARNING] T1/2025: 757 valores negativos detectados
+2026-01-28 23:25:18,286 - [WARNING] T1/2025: 1606 valores zerados detectados
+2026-01-28 23:25:18,319 - [INFO]   Chunk 13: 6,224 sinistros | R$ 54,963,787,575.34
+2026-01-28 23:25:19,442 - [WARNING] T1/2025: 616 valores negativos detectados
+2026-01-28 23:25:19,448 - [WARNING] T1/2025: 2569 valores zerados detectados
+2026-01-28 23:25:19,480 - [INFO]   Chunk 14: 6,142 sinistros | R$ 22,580,490,719.86
+2026-01-28 23:25:19,626 - [WARNING] T1/2025: 67 valores negativos detectados
+2026-01-28 23:25:19,629 - [WARNING] T1/2025: 278 valores zerados detectados
+2026-01-28 23:25:19,641 - [INFO]   Chunk 15: 700 sinistros | R$ 244,279,259.37
+2026-01-28 23:25:19,641 - [INFO]   [RESUMO T1/2025] 87,404 linhas | R$ 389,164,961,665.66
+2026-01-28 23:25:19,642 - [INFO] 
+Processando: 2T2025 (2T2025.csv)
+2026-01-28 23:25:19,657 - [INFO]   Encoding: utf-8
+2026-01-28 23:25:20,941 - [WARNING] T2/2025: 535 valores negativos detectados
+2026-01-28 23:25:20,947 - [WARNING] T2/2025: 3761 valores zerados detectados
+2026-01-28 23:25:20,990 - [INFO]   Chunk 1: 6,544 sinistros | R$ 52,627,141,614.97
+2026-01-28 23:25:21,996 - [WARNING] T2/2025: 724 valores negativos detectados
+2026-01-28 23:25:22,009 - [WARNING] T2/2025: 1715 valores zerados detectados
+2026-01-28 23:25:22,055 - [INFO]   Chunk 2: 5,639 sinistros | R$ 40,678,160,054.70
+2026-01-28 23:25:23,168 - [WARNING] T2/2025: 723 valores negativos detectados
+2026-01-28 23:25:23,174 - [WARNING] T2/2025: 2229 valores zerados detectados
+2026-01-28 23:25:23,218 - [INFO]   Chunk 3: 5,619 sinistros | R$ 17,779,972,590.35
+2026-01-28 23:25:24,259 - [WARNING] T2/2025: 594 valores negativos detectados
+2026-01-28 23:25:24,270 - [WARNING] T2/2025: 2749 valores zerados detectados
+2026-01-28 23:25:24,307 - [INFO]   Chunk 4: 6,011 sinistros | R$ 16,601,236,952.42
+2026-01-28 23:25:25,963 - [WARNING] T2/2025: 301 valores negativos detectados
+2026-01-28 23:25:25,970 - [WARNING] T2/2025: 5400 valores zerados detectados
+2026-01-28 23:25:26,002 - [INFO]   Chunk 5: 6,827 sinistros | R$ 2,954,582,246.47
+2026-01-28 23:25:27,198 - [WARNING] T2/2025: 565 valores negativos detectados
+2026-01-28 23:25:27,204 - [WARNING] T2/2025: 3404 valores zerados detectados
+2026-01-28 23:25:27,250 - [INFO]   Chunk 6: 6,094 sinistros | R$ 7,783,064,157.07
+2026-01-28 23:25:28,312 - [WARNING] T2/2025: 596 valores negativos detectados
+2026-01-28 23:25:28,319 - [WARNING] T2/2025: 2738 valores zerados detectados
+2026-01-28 23:25:28,384 - [INFO]   Chunk 7: 5,895 sinistros | R$ 13,144,914,840.71
+2026-01-28 23:25:29,493 - [WARNING] T2/2025: 838 valores negativos detectados
+2026-01-28 23:25:29,499 - [WARNING] T2/2025: 1601 valores zerados detectados
+2026-01-28 23:25:29,564 - [INFO]   Chunk 8: 5,889 sinistros | R$ 42,386,852,427.45
+2026-01-28 23:25:30,668 - [WARNING] T2/2025: 717 valores negativos detectados
+2026-01-28 23:25:30,679 - [WARNING] T2/2025: 1964 valores zerados detectados
+2026-01-28 23:25:30,733 - [INFO]   Chunk 9: 6,195 sinistros | R$ 50,432,030,995.32
+2026-01-28 23:25:32,020 - [WARNING] T2/2025: 690 valores negativos detectados
+2026-01-28 23:25:32,030 - [WARNING] T2/2025: 1873 valores zerados detectados
+2026-01-28 23:25:32,106 - [INFO]   Chunk 10: 5,742 sinistros | R$ 45,224,426,903.81
+2026-01-28 23:25:33,406 - [WARNING] T2/2025: 635 valores negativos detectados
+2026-01-28 23:25:33,418 - [WARNING] T2/2025: 1981 valores zerados detectados
+2026-01-28 23:25:33,474 - [INFO]   Chunk 11: 6,458 sinistros | R$ 38,970,359,954.40
+2026-01-28 23:25:34,563 - [WARNING] T2/2025: 695 valores negativos detectados
+2026-01-28 23:25:34,572 - [WARNING] T2/2025: 2427 valores zerados detectados
+2026-01-28 23:25:34,624 - [INFO]   Chunk 12: 6,317 sinistros | R$ 30,946,424,961.80
+2026-01-28 23:25:35,817 - [WARNING] T2/2025: 695 valores negativos detectados
+2026-01-28 23:25:35,822 - [WARNING] T2/2025: 1427 valores zerados detectados
+2026-01-28 23:25:35,891 - [INFO]   Chunk 13: 5,852 sinistros | R$ 23,464,282,684.92
+2026-01-28 23:25:36,888 - [WARNING] T2/2025: 301 valores negativos detectados
+2026-01-28 23:25:36,899 - [WARNING] T2/2025: 4546 valores zerados detectados
+2026-01-28 23:25:36,938 - [INFO]   Chunk 14: 6,377 sinistros | R$ 30,301,347,920.93
+2026-01-28 23:25:36,938 - [INFO]   [RESUMO T2/2025] 85,459 linhas | R$ 413,294,798,305.32
+2026-01-28 23:25:36,944 - [INFO] 
+Processando: 3T2025 (3T2025.csv)
+2026-01-28 23:25:36,953 - [INFO]   Encoding: utf-8
+2026-01-28 23:25:38,084 - [WARNING] T3/2025: 774 valores negativos detectados
+2026-01-28 23:25:38,096 - [WARNING] T3/2025: 1890 valores zerados detectados
+2026-01-28 23:25:38,152 - [INFO]   Chunk 1: 6,256 sinistros | R$ 55,412,182,478.68
+2026-01-28 23:25:39,429 - [WARNING] T3/2025: 594 valores negativos detectados
+2026-01-28 23:25:39,436 - [WARNING] T3/2025: 2864 valores zerados detectados
+2026-01-28 23:25:39,489 - [INFO]   Chunk 2: 5,959 sinistros | R$ 20,455,479,928.63
+2026-01-28 23:25:40,575 - [WARNING] T3/2025: 644 valores negativos detectados
+2026-01-28 23:25:40,582 - [WARNING] T3/2025: 3626 valores zerados detectados
+2026-01-28 23:25:40,635 - [INFO]   Chunk 3: 6,424 sinistros | R$ 6,934,923,873.76
+2026-01-28 23:25:41,750 - [WARNING] T3/2025: 642 valores negativos detectados
+2026-01-28 23:25:41,760 - [WARNING] T3/2025: 2292 valores zerados detectados
+2026-01-28 23:25:41,800 - [INFO]   Chunk 4: 5,338 sinistros | R$ 9,476,380,940.89
+2026-01-28 23:25:42,845 - [WARNING] T3/2025: 807 valores negativos detectados
+2026-01-28 23:25:42,853 - [WARNING] T3/2025: 1741 valores zerados detectados
+2026-01-28 23:25:42,915 - [INFO]   Chunk 5: 6,131 sinistros | R$ 27,762,061,560.12
+2026-01-28 23:25:44,092 - [WARNING] T3/2025: 792 valores negativos detectados
+2026-01-28 23:25:44,098 - [WARNING] T3/2025: 1573 valores zerados detectados
+2026-01-28 23:25:44,141 - [INFO]   Chunk 6: 5,805 sinistros | R$ 26,117,230,598.28
+2026-01-28 23:25:45,194 - [WARNING] T3/2025: 623 valores negativos detectados
+2026-01-28 23:25:45,204 - [WARNING] T3/2025: 1882 valores zerados detectados
+2026-01-28 23:25:45,254 - [INFO]   Chunk 7: 5,622 sinistros | R$ 118,611,824,212.55
+2026-01-28 23:25:46,554 - [WARNING] T3/2025: 677 valores negativos detectados
+2026-01-28 23:25:46,561 - [WARNING] T3/2025: 2031 valores zerados detectados
+2026-01-28 23:25:46,618 - [INFO]   Chunk 8: 5,760 sinistros | R$ 15,530,496,127.40
+2026-01-28 23:25:47,867 - [WARNING] T3/2025: 540 valores negativos detectados
+2026-01-28 23:25:47,876 - [WARNING] T3/2025: 2841 valores zerados detectados
+2026-01-28 23:25:47,946 - [INFO]   Chunk 9: 6,314 sinistros | R$ 14,029,402,257.89
+2026-01-28 23:25:49,422 - [WARNING] T3/2025: 833 valores negativos detectados
+2026-01-28 23:25:49,434 - [WARNING] T3/2025: 1932 valores zerados detectados
+2026-01-28 23:25:49,511 - [INFO]   Chunk 10: 6,380 sinistros | R$ 31,207,268,951.09
+2026-01-28 23:25:50,935 - [WARNING] T3/2025: 526 valores negativos detectados
+2026-01-28 23:25:50,947 - [WARNING] T3/2025: 3596 valores zerados detectados
+2026-01-28 23:25:51,018 - [INFO]   Chunk 11: 6,660 sinistros | R$ 48,049,638,680.08
+2026-01-28 23:25:52,349 - [WARNING] T3/2025: 639 valores negativos detectados
+2026-01-28 23:25:52,360 - [WARNING] T3/2025: 2829 valores zerados detectados
+2026-01-28 23:25:52,414 - [INFO]   Chunk 12: 6,761 sinistros | R$ 33,438,848,822.78
+2026-01-28 23:25:54,198 - [WARNING] T3/2025: 459 valores negativos detectados
+2026-01-28 23:25:54,214 - [WARNING] T3/2025: 4150 valores zerados detectados
+2026-01-28 23:25:54,274 - [INFO]   Chunk 13: 6,405 sinistros | R$ 5,507,363,344.50
+2026-01-28 23:25:55,360 - [WARNING] T3/2025: 283 valores negativos detectados
+2026-01-28 23:25:55,374 - [WARNING] T3/2025: 5246 valores zerados detectados
+2026-01-28 23:25:55,414 - [INFO]   Chunk 14: 6,536 sinistros | R$ 4,690,438,534.80
+2026-01-28 23:25:55,707 - [WARNING] T3/2025: 68 valores negativos detectados
+2026-01-28 23:25:55,710 - [WARNING] T3/2025: 1250 valores zerados detectados
+2026-01-28 23:25:55,727 - [INFO]   Chunk 15: 1,553 sinistros | R$ 2,016,651,478.66
+2026-01-28 23:25:55,728 - [INFO]   [RESUMO T3/2025] 87,904 linhas | R$ 419,240,191,790.11
+2026-01-28 23:25:55,740 - [INFO] 
+Total de registros consolidados: 5028
+2026-01-28 23:25:56,170 - [WARNING] Detectados 744 REG_ANS com razões sociais diferentes
+2026-01-28 23:25:56,170 - [INFO] CNPJs com razões sociais diferentes: 744
+2026-01-28 23:25:56,171 - [INFO] 
+Gerando CSV final: consolidado_despesas.csv
+2026-01-28 23:25:56,346 - [INFO] CSV salvo: c:\Users\jcdet\Documents\Teste Estagio v2.0\consolidados\consolidado_despesas.csv
+2026-01-28 23:25:56,350 - [INFO] Total de linhas: 5028
+2026-01-28 23:25:56,351 - [INFO] Valor total: R$ 1,221,699,951,761.09
+2026-01-28 23:25:56,353 - [INFO] 
+Gerando relatório de inconsistências: relatorio_inconsistencias.txt
+2026-01-28 23:25:56,355 - [INFO] Relatório salvo: c:\Users\jcdet\Documents\Teste Estagio v2.0\consolidados\relatorio_inconsistencias.txt
+2026-01-28 23:25:56,360 - [INFO] 
+Compactando em ZIP: consolidado_despesas.zip
+2026-01-28 23:25:56,510 - [INFO]   Adicionado: consolidado_despesas.csv
+2026-01-28 23:25:56,576 - [INFO]   Adicionado: relatorio_inconsistencias.txt
+2026-01-28 23:25:56,577 - [INFO] ZIP criado com sucesso: 83.0 KB
+2026-01-28 23:25:56,577 - [INFO] 
+================================================================================
+2026-01-28 23:25:56,578 - [INFO] CONSOLIDAÇÃO CONCLUÍDA COM SUCESSO
+2026-01-28 23:25:56,578 - [INFO] ================================================================================
+2026-01-28 23:25:56,578 - [INFO] CSV consolidado: c:\Users\jcdet\Documents\Teste Estagio v2.0\consolidados\consolidado_despesas.csv
+2026-01-28 23:25:56,578 - [INFO] Relatório: c:\Users\jcdet\Documents\Teste Estagio v2.0\consolidados\relatorio_inconsistencias.txt
+2026-01-28 23:25:56,578 - [INFO] ZIP: c:\Users\jcdet\Documents\Teste Estagio v2.0\consolidados\consolidado_despesas.zip
+2026-01-28 23:25:56,579 - [INFO] Total de registros: 5028
+2026-01-28 23:25:56,586 - [INFO] Valor total: R$ 1,221,699,951,761.09
+2026-01-28 23:25:56,586 - [INFO] ================================================================================

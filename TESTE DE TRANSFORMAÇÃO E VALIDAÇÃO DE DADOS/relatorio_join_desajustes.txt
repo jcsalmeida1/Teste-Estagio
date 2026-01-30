@@ -1,0 +1,174 @@
+================================================================================
+RELATÓRIO DE DESAJUSTES - JOIN CONSOLIDADO + CADASTRO OPERADORAS
+================================================================================
+
+Data/Hora: 29/01/2026 09:48:35
+
+--------------------------------------------------------------------------------
+RESUMO
+--------------------------------------------------------------------------------
+Total de registros consolidado: 5028
+Total de CNPJs no cadastro: 1110
+Registros com match: 0
+Registros sem match no cadastro: 5028
+CNPJs com múltiplas operadoras: 0
+
+--------------------------------------------------------------------------------
+REGISTROS SEM MATCH NO CADASTRO (5028)
+--------------------------------------------------------------------------------
+Primeiros 20 registros:
+
+1. CNPJ: 477
+   Razão Social: Provisão de Eventos/Sinistros a Liquidar para o SU
+   Valor: R$ 560083569.85
+   Período: T1/2025
+
+2. CNPJ: 515
+   Razão Social: (-) Provisão para Perdas Sobre Créditos; Provisão 
+   Valor: R$ 48678904.64
+   Período: T1/2025
+
+3. CNPJ: 515
+   Razão Social: Provisão para Remissão
+   Valor: R$ 210400.0
+   Período: T2/2025
+
+4. CNPJ: 515
+   Razão Social: EVENTOS/ SINISTROS CONHECIDOS OU AVISADOS NO SISTE
+   Valor: R$ 52937.850000000006
+   Período: T2/2025
+
+5. CNPJ: 515
+   Razão Social: PROVISÃO PARA IMPOSTO DE RENDA E CONTRIBUIÇÃO SOCI
+   Valor: R$ 5453607.56
+   Período: T2/2025
+
+6. CNPJ: 515
+   Razão Social: EVENTOS/ SINISTROS CONHECIDOS OU AVISADOS -  REEMB
+   Valor: R$ 2604831.9000000004
+   Período: T2/2025
+
+7. CNPJ: 515
+   Razão Social: PROVISÃO PARA PERDAS SOBRE CRÉDITOS; PROVISÃO PARA
+   Valor: R$ 45218.0
+   Período: T2/2025
+
+8. CNPJ: 515
+   Razão Social: EVENTOS INDENIZÁVEIS LÍQUIDOS / SINISTROS RETIDOS;
+   Valor: R$ 31419076.879999995
+   Período: T2/2025
+
+9. CNPJ: 515
+   Razão Social: Provisão para Eventos/Sinistros Ocorridos e Não Av
+   Valor: R$ 4852728.279999999
+   Período: T3/2025
+
+10. CNPJ: 515
+   Razão Social: Provisão de Eventos/Sinistros a Liquidar para o SU
+   Valor: R$ 22856324.880000003
+   Período: T3/2025
+
+11. CNPJ: 582
+   Razão Social: PARTICIPAÇÃO DOS BENEFICIÁRIOS EM EVENTOS/SINISTRO
+   Valor: R$ 7325012662.400001
+   Período: T1/2025
+
+12. CNPJ: 582
+   Razão Social: EVENTOS INDENIZÁVEIS LÍQUIDOS / SINISTROS RETIDOS;
+   Valor: R$ 8259870950.56
+   Período: T2/2025
+
+13. CNPJ: 582
+   Razão Social: Provisão de Eventos/Sinistros a Liquidar para Outr
+   Valor: R$ 10819043.820000013
+   Período: T2/2025
+
+14. CNPJ: 582
+   Razão Social: Participação dos Beneficiários em Eventos/Sinistro
+   Valor: R$ 398374902.6200001
+   Período: T2/2025
+
+15. CNPJ: 582
+   Razão Social: Despesas Judiciais de Eventos/Sinistros Médico-Hos
+   Valor: R$ 158435717.72
+   Período: T2/2025
+
+16. CNPJ: 582
+   Razão Social: (-) Provisão para Perdas Sobre Créditos
+   Valor: R$ 497396.23000000184
+   Período: T3/2025
+
+17. CNPJ: 582
+   Razão Social: Provisão para Remissão; Despesas com Eventos / Sin
+   Valor: R$ 751573749.6500001
+   Período: T3/2025
+
+18. CNPJ: 582
+   Razão Social: Provisão de Prêmio/Contraprestação Não Ganha - Pla
+   Valor: R$ 8308011156.23
+   Período: T3/2025
+
+19. CNPJ: 701
+   Razão Social: PARTICIPAÇÃO DOS BENEFICIÁRIOS EM EVENTOS/SINISTRO
+   Valor: R$ 6285500123.28
+   Período: T1/2025
+
+20. CNPJ: 701
+   Razão Social: Provisão de Prêmio/Contraprestação Não Ganha - Pla
+   Valor: R$ 101271985.23
+   Período: T2/2025
+
+... e mais 5008 registros sem match
+
+--------------------------------------------------------------------------------
+CNPJs COM MÚLTIPLAS OPERADORAS (0)
+--------------------------------------------------------------------------------
+Quando um CNPJ aparece múltiplas vezes no cadastro com dados diferentes
+Estratégia: usar a primeira operadora encontrada
+
+Nenhum CNPJ duplicado encontrado! ✓
+
+--------------------------------------------------------------------------------
+ANÁLISE E DECISÕES
+--------------------------------------------------------------------------------
+
+ESTRATÉGIA ESCOLHIDA: LEFT JOIN + Desajustes
+
+1. TIPO: LEFT JOIN
+   └─ Mantém todos os registros do consolidado
+   └─ Adiciona dados do cadastro quando disponível
+
+2. TRATAMENTO DE SEM MATCH:
+   └─ Registros consolidado sem correspondência no cadastro
+   └─ Mantidos com RegistroANS, Modalidade, UF vazios
+   └─ Marcados com Match_Status = 'SEM_MATCH'
+   └─ Permitem análise posterior
+
+3. TRATAMENTO DE DUPLICATAS:
+   └─ CNPJs que aparecem múltiplas vezes no cadastro
+   └─ Usa-se a primeira operadora (por ordem de registro)
+   └─ Registrados em relatório separado
+   └─ Permite auditoria e decisões manuais
+
+4. QUALIDADE DOS DADOS:
+   └─ Match Status indica qualidade de cada linha
+   └─ Possibilita filtros posteriores
+   └─ Rastreabilidade completa
+
+--------------------------------------------------------------------------------
+RECOMENDAÇÕES
+--------------------------------------------------------------------------------
+
+1. Investigar 5028 registros sem match no cadastro
+   - Verificar se CNPJs estão corretos
+   - Consultar se são operadoras novas não cadastradas
+   - Validar dados de origem
+
+2. Revisar 0 CNPJs com múltiplas modalidades
+   - Podem representar mudanças de modalidade
+   - Ou possíveis duplicações no cadastro
+   - Considerar análise histórica
+
+3. Usar Match_Status para filtros
+   - Processos que exigem 100% match: WHERE Match_Status = 'OK'
+   - Análises incluindo desajustes: usar todos os registros

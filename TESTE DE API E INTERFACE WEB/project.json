@@ -1,0 +1,86 @@
+{
+  "project_name": "Dashboard de Despesas de Operadoras",
+  "version": "1.0.0",
+  "description": "Aplicação web completa para visualizar e analisar dados de despesas de operadoras de planos de saúde",
+  "author": "Seu Nome",
+  "backend": {
+    "framework": "FastAPI",
+    "language": "Python 3.8+",
+    "port": 8000,
+    "host": "localhost",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/operadoras",
+        "description": "Lista todas as operadoras com paginação",
+        "params": ["page", "limit"]
+      },
+      {
+        "method": "GET",
+        "path": "/api/operadoras/{cnpj}",
+        "description": "Detalhes de uma operadora específica",
+        "params": ["cnpj"]
+      },
+      {
+        "method": "GET",
+        "path": "/api/operadoras/{cnpj}/despesas",
+        "description": "Histórico de despesas da operadora",
+        "params": ["cnpj", "ano", "trimestre", "page", "limit"]
+      },
+      {
+        "method": "GET",
+        "path": "/api/estatisticas",
+        "description": "Estatísticas agregadas gerais",
+        "params": []
+      }
+    ]
+  },
+  "frontend": {
+    "framework": "Vue.js 3",
+    "type": "SPA",
+    "port": 8080,
+    "features": [
+      "Listagem paginada de operadoras",
+      "Busca por CNPJ ou Razão Social",
+      "Detalhes de operadora com estatísticas",
+      "Histórico de despesas com filtros",
+      "Dashboard com estatísticas gerais",
+      "Top 5 operadoras",
+      "Visualização responsiva"
+    ]
+  },
+  "database": {
+    "engine": "MySQL 8.0+",
+    "name": "despesas_operadoras",
+    "tables": [
+      "operadoras",
+      "despesas_consolidadas",
+      "log_importacao",
+      "id_consolidado_mapping"
+    ]
+  },
+  "dependencies": {
+    "backend": [
+      "fastapi==0.104.1",
+      "uvicorn==0.24.0",
+      "mysql-connector-python==8.2.0",
+      "python-dotenv==1.0.0"
+    ],
+    "frontend": [
+      "vue@3 (via CDN)",
+      "axios (via CDN)"
+    ]
+  },
+  "quick_start": {
+    "windows": [
+      "1. Execute: start_server.bat (em um terminal)",
+      "2. Execute: start_web.bat (em outro terminal)",
+      "3. Abra: http://localhost:8080 no navegador"
+    ],
+    "linux_mac": [
+      "1. Execute: ./start_server.sh (em um terminal)",
+      "2. Execute: ./start_web.sh (em outro terminal)",
+      "3. Abra: http://localhost:8080 no navegador"
+    ]
+  }
+}

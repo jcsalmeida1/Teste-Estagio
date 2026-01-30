@@ -1,0 +1,458 @@
+# DIAGRAMA E VISUALIZAÇÃO DO BANCO DE DADOS
+## Despesas de Operadoras de Saúde
+
+---
+
+## 1. DIAGRAMA ENTIDADE-RELACIONAMENTO (DER)
+
+```
+┌─────────────────────────────────────────────────────────────────────┐
+│                                                                     │
+│  ┌──────────────────────────┐                                      │
+│  │      OPERADORAS          │                                      │
+│  ├──────────────────────────┤                                      │
+│  │ PK operadora_id [SERIAL] │◄─────────┐                           │
+│  │ cnpj [VARCHAR(20)]       │ UNIQUE   │                           │
+│  │ razao_social [VARCHAR]   │          │ 1                         │
+│  │ nome_fantasia [VARCHAR]  │          │ :                         │
+│  │ modalidade [VARCHAR]     │          │ N                         │
+│  │ logradouro [VARCHAR]     │          │                           │
+│  │ numero [VARCHAR]         │          │                           │
+│  │ bairro [VARCHAR]         │          │                           │
+│  │ cidade [VARCHAR]         │          │                           │
+│  │ uf [CHAR(2)]             │ ◄────────┼─── INDEX: idx_uf         │
+│  │ cep [VARCHAR]            │          │                           │
+│  │ ddd [VARCHAR]            │          │                           │
+│  │ telefone [VARCHAR]       │          │                           │
+│  │ email [VARCHAR]          │          │                           │
+│  │ representante [VARCHAR]  │          │                           │
+│  │ cargo [VARCHAR]          │          │                           │
+│  │ regiao_com [INT]         │          │                           │
+│  │ data_registro_ans [DATE] │          │                           │
+│  │ data_criacao [TIMESTAMP] │          │                           │
+│  │ data_atualizacao [TS]    │          │                           │
+│  └──────────────────────────┘          │                           │
+│    ▲                                   │                           │
+│    │ FK (RESTRICT)                    │                           │
+│    │                                   │                           │
+│    │                                   │                           │
+│  ┌──────────────────────────┐          │                           │
+│  │ DESPESAS_CONSOLIDADAS    │◄─────────┘                           │
+│  ├──────────────────────────┤                                      │
+│  │ PK despesa_id [BIGSER]   │                                      │
+│  │ FK operadora_id [INT]    │◄─── INDEX: idx_operadora_id         │
+│  │ cnpj [VARCHAR(20)]       │                                      │
+│  │ descricao_despesa [TEXT] │                                      │
+│  │ trimestre [SMALLINT]     │◄─────┐                              │
+│  │ ano [SMALLINT]           │      └─ COMPOSITE INDEX             │
+│  │ valor_despesas [DECIMAL] │◄─── INDEX: idx_valor               │
+│  │ data_criacao [TIMESTAMP] │                                      │
+│  │ data_atualizacao [TS]    │                                      │
+│  └──────────────────────────┘                                      │
+│    UNIQUE: (operadora_id, descricao, trimestre, ano)              │
+│                                                                     │
+│  ┌──────────────────────────┐                                      │
+│  │  DESPESAS_AGREGADAS      │                                      │
+│  ├──────────────────────────┤                                      │
+│  │ PK agregado_id [SERIAL]  │                                      │
+│  │ razao_social [VARCHAR]   │                                      │
+│  │ uf [VARCHAR]             │◄─── INDEX: idx_uf                   │
+│  │ total_despesas [DECIMAL] │◄─── INDEX: idx_total               │
+│  │ quantidade_registros[INT]│                                      │
+│  │ media_trimestral [DEC]   │                                      │
+│  │ desvio_padrao [DECIMAL]  │                                      │
+│  │ menor_valor [DECIMAL]    │                                      │
+│  │ maior_valor [DECIMAL]    │                                      │
+│  │ data_calculo [TIMESTAMP] │                                      │
+│  └──────────────────────────┘                                      │
+│                                                                     │
+│  ┌──────────────────────────┐                                      │
+│  │    DIMENSAO_TEMPO        │                                      │
+│  ├──────────────────────────┤                                      │
+│  │ PK periodo_id [INT]      │  (Exemplo: 20251 = 1T2025)          │
+│  │ ano [SMALLINT]           │                                      │
+│  │ trimestre [SMALLINT]     │                                      │
+│  │ data_inicio [DATE]       │  (2025-01-01)                       │
+│  │ data_fim [DATE]          │  (2025-03-31)                       │
+│  │ descricao [VARCHAR]      │  ('1º Trimestre 2025')              │
+│  │ UNIQUE: (ano, trimestre) │                                      │
+│  └──────────────────────────┘                                      │
+│                                                                     │
+└─────────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 2. CARDINALIDADE DAS RELAÇÕES
+
+```
+OPERADORAS (1) ─────→ (N) DESPESAS_CONSOLIDADAS
+   1:N Relationship
+   
+   1 Operadora pode ter:
+   • 0 despesas (operadora cadastrada mas sem movimentação)
+   • 1 despesa (operadora com movimentação mínima)
+   • 5 despesas (média esperada)
+   • 50+ despesas (operadora com muitas categorias de despesa)
+
+DESPESAS_CONSOLIDADAS (N) ─── (1) OPERADORAS
+   A FK garante que:
+   ✓ Toda despesa referencia uma operadora válida
+   ✗ Nenhuma despesa órfã (sem operadora)
+   ✗ Deletar operadora com despesas (RESTRICT)
+```
+
+---
+
+## 3. FLUXO DE DADOS
+
+```
+FONTE (CSV)                 CARREGAMENTO                BD NORMALIZADO
+─────────────────────────────────────────────────────────────────────
+
+consolidado_despesas.csv   ──LOAD DATA──→   DESPESAS_CONSOLIDADAS
+   5.000 linhas                              5.000 registros
+   CNPJ, RazaoSocial,          ↓             operadora_id, valor
+   Trimestre, Ano,         validar FK      
+   ValorDespesas               ↓            
+                          operadora_id
+                           encontrado
+                           em OPERADORAS
+
+Relatorio_cadop.csv        ──LOAD DATA──→   OPERADORAS
+   1.100 linhas                             1.100 registros
+   CNPJ, RazaoSocial,          ↓            cnpj (UNIQUE)
+   Modalidade, UF,         primary key      razao_social
+   Email, etc                 criada         email, uf, etc
+
+despesas_agregadas.csv     ──LOAD DATA──→   DESPESAS_AGREGADAS
+   860 linhas                                860 registros
+   RazaoSocial, UF,           ↓             total_despesas
+   TotalDespesas,         metadados         media_trimestral
+   etc                     calculo
+```
+
+---
+
+## 4. EXEMPLO DE DADOS CONCRETOS
+
+### Tabela: OPERADORAS
+
+```
+┌──────────────┬──────────────────┬─────────────────────────┬────────────┐
+│ operadora_id │ cnpj             │ razao_social            │ uf         │
+├──────────────┼──────────────────┼─────────────────────────┼────────────┤
+│ 1            │ 19541931000125   │ 18 DE JULHO             │ MG         │
+│ 2            │ 22869997000153   │ 2B ODONTOLOGIA          │ SP         │
+│ 3            │ 27452545000195   │ 2CARE OPERADORA         │ SP         │
+│ 4            │ 13138885000131   │ A.P.S. ADMINISTRADORA   │ SP         │
+└──────────────┴──────────────────┴─────────────────────────┴────────────┘
+```
+
+### Tabela: DESPESAS_CONSOLIDADAS
+
+```
+┌───────────┬──────────────┬───────┬─────┬──────────────────┐
+│ despesa_id│ operadora_id │ trimestre│ ano│ valor_despesas   │
+├───────────┼──────────────┼───────┼─────┼──────────────────┤
+│ 1001      │ 1            │ 1     │2025 │    560083569.85   │
+│ 1002      │ 2            │ 1     │2025 │     48678904.64   │
+│ 1003      │ 2            │ 2     │2025 │        210400.00  │
+│ 1004      │ 3            │ 1     │2025 │     52937.85      │
+│ ...       │ ...          │ ...   │...  │        ...        │
+└───────────┴──────────────┴───────┴─────┴──────────────────┘
+
+Relacionamento:
+- despesa_id=1001 → operadora_id=1 (19541931000125 - 18 DE JULHO)
+- despesa_id=1002 → operadora_id=2 (22869997000153 - 2B ODONTOLOGIA)
+- Não há orphan records (FK RESTRICT garante)
+```
+
+### Tabela: DIMENSAO_TEMPO
+
+```
+┌────────────┬─────┬───────────┬──────────────┬──────────────┐
+│ periodo_id │ ano │ trimestre │ data_inicio  │ descricao    │
+├────────────┼─────┼───────────┼──────────────┼──────────────┤
+│ 20201      │2020 │ 1         │ 2020-01-01   │ 1T2020       │
+│ 20202      │2020 │ 2         │ 2020-04-01   │ 2T2020       │
+│ ...        │...  │ ...       │ ...          │ ...          │
+│ 20251      │2025 │ 1         │ 2025-01-01   │ 1T2025       │
+│ 20252      │2025 │ 2         │ 2025-04-01   │ 2T2025       │
+│ 20253      │2025 │ 3         │ 2025-07-01   │ 3T2025       │
+│ 20254      │2025 │ 4         │ 2025-10-01   │ 4T2025       │
+└────────────┴─────┴───────────┴──────────────┴──────────────┘
+```
+
+---
+
+## 5. ÍNDICES VISUALIZADOS
+
+### Índice: (trimestre, ano)
+
+```
+Estrutura B-Tree:
+─────────────────
+
+                    [Raiz]
+                    /    \
+                [1,2025] [3,2025]
+               /   |  \    /  |  \
+           [1T]  [1T]  [2T][3T][3T][4T]
+           2024  2025  2025 2024 2025 2025
+           ...   ids   ...  ...  ids  ...
+           
+Query: WHERE trimestre = 1 AND ano = 2025
+Busca: [1, 2025] → retorna todos os registros
+Performance: O(log n) busca + O(n) scan = ⚡ Rápido
+```
+
+### Índice: (uf, modalidade)
+
+```
+Índice Composto:
+────────────────
+
+          [Raiz]
+         /  |  \
+       [MG][RJ][SP]
+      /  \  /  \  / | \
+    [A]  [M][A][A][M] [O]
+    
+Legenda:
+A = Administradora
+M = Medicina de Grupo
+O = Odontologia
+
+Query: WHERE uf = 'SP' AND modalidade = 'Administradora'
+Performance: Pula direto para [SP] → [A] = ⚡ Muito rápido
+```
+
+---
+
+## 6. FLUXO DE UMA QUERY
+
+### Exemplo: Despesas por Estado e Período
+
+```
+SQL QUERY:
+──────────
+SELECT o.uf, dc.ano, dc.trimestre, SUM(dc.valor_despesas)
+FROM operadoras o
+JOIN despesas_consolidadas dc ON o.operadora_id = dc.operadora_id
+WHERE dc.ano = 2025 AND dc.trimestre = 1
+GROUP BY o.uf, dc.ano, dc.trimestre
+
+EXECUÇÃO:
+─────────
+1. Acessa índice (trimestre, ano) com filtro WHERE
+   → Encontra 500 registros com (trimestre=1, ano=2025)
+   
+2. Para cada despesa encontrada:
+   → Busca operadora_id no índice operadora_id
+   → Recupera dados de OPERADORAS (uf)
+   
+3. Agrupa por (uf, ano, trimestre)
+   → Calcula SUM(valor_despesas) por grupo
+   
+4. Retorna resultado:
+   ┌─────┬──────┬──────────┬───────────────────┐
+   │ uf  │ ano  │ trimestre│ sum               │
+   ├─────┼──────┼──────────┼───────────────────┤
+   │ MG  │ 2025 │ 1        │ 560,083,569.85    │
+   │ RJ  │ 2025 │ 1        │ 125,456,789.45    │
+   │ SP  │ 2025 │ 1        │ 890,234,567.89    │
+   └─────┴──────┴──────────┴───────────────────┘
+
+TEMPO ESPERADO: <50ms (índices bem utilizados)
+```
+
+---
+
+## 7. MAPA DE ÍNDICES
+
+```
+TABELA: OPERADORAS
+──────────────────
+PK: operadora_id (automático)
+UNIQUE: cnpj
+INDEX: idx_cnpj → (cnpj) [7 páginas]
+INDEX: idx_uf → (uf) [2 páginas]
+INDEX: idx_modalidade → (modalidade) [3 páginas]
+INDEX: idx_uf_modalidade → (uf, modalidade) [4 páginas]
+Total: ~16 páginas de índice
+
+TABELA: DESPESAS_CONSOLIDADAS
+──────────────────────────────
+PK: despesa_id (automático)
+FK: operadora_id
+INDEX: idx_operadora_id → (operadora_id) [5 páginas]
+INDEX: idx_cnpj → (cnpj) [8 páginas]
+INDEX: idx_trimestre_ano → (trimestre, ano) [10 páginas] ⚡ Crítico
+INDEX: idx_valor → (valor_despesas) [8 páginas]
+INDEX: idx_operadora_periodo → (operadora_id, ano, trimestre) [8 páginas]
+INDEX: idx_ano_trimestre → (ano, trimestre) [10 páginas]
+Total: ~49 páginas de índice
+
+TABELA: DESPESAS_AGREGADAS
+───────────────────────────
+PK: agregado_id (automático)
+INDEX: idx_uf → (uf) [2 páginas]
+INDEX: idx_total → (total_despesas) [4 páginas]
+Total: ~6 páginas de índice
+
+ESPAÇO TOTAL DE ÍNDICES: ~71 páginas ≈ 0.3 MB (pequeno!)
+```
+
+---
+
+## 8. VIEWS - ESTRUTURA LÓGICA
+
+### View 1: vw_despesas_por_operadora_periodo
+
+```
+SELECT
+    operadora_id,
+    razao_social,
+    uf,
+    trimestre,
+    ano,
+    COUNT(*) as quantidade,
+    SUM(valor) as total,
+    AVG(valor) as media,
+    MAX(valor) as maximo,
+    MIN(valor) as minimo
+FROM
+    operadoras JOIN despesas_consolidadas
+GROUP BY
+    operadora_id, razao_social, uf, trimestre, ano
+    
+┌──────────────┬────────────┬─────┬───────────┬──────┬──────┬────────┐
+│ razao_social │ uf         │ ano │ trimestre │ qty  │ total│ media  │
+├──────────────┼────────────┼─────┼───────────┼──────┼────────┐────────┤
+│ 18 DE JULHO  │ MG         │2025 │ 1         │ 5    │560B  │112B    │
+│ 2B ODONT.    │ SP         │2025 │ 1         │ 3    │125B  │41B     │
+└──────────────┴────────────┴─────┴───────────┴──────┴────────┴────────┘
+```
+
+---
+
+## 9. CRESCIMENTO PROJETADO (5 ANOS)
+
+```
+TEMPO          OPERADORAS   DESPESAS_CONSOLIDADAS   ÍNDICES
+─────────────────────────────────────────────────────────────
+2025-Q1           1.100          5.000               0.3 MB
+2025-Q4           1.100         20.000               0.5 MB
+2026-Q4           1.100         40.000               0.8 MB
+2027-Q4           1.100         60.000               1.2 MB
+2028-Q4           1.100         80.000               1.5 MB
+2029-Q4           1.100        100.000               2.0 MB
+
+Recomendação Futura (>100K registros):
+├─ Particionamento por ANO
+├─ Índices estruturados por partição
+├─ Arquivamento de dados antigos
+└─ Backup incremental/paralelo
+```
+
+---
+
+## 10. COMPARAÇÃO DESNORMALIZADO vs NORMALIZADO
+
+```
+DESNORMALIZADO (Opção A):
+─────────────────────────
+
+            ┌────────────────────────┐
+            │  DESPESAS_COMPLETAS    │
+            │      (5.500 linhas)    │
+            ├────────────────────────┤
+            │ id (FK)                │
+            │ CNPJ                   │───┐ Duplicado
+            │ razao_social           │   │ para cada
+            │ email                  │   │ despesa
+            │ uf                     │───┘
+            │ trimestre              │
+            │ ano                    │
+            │ valor_despesas         │
+            │ ... (20 campos)        │
+            └────────────────────────┘
+            
+Problema: 300 bytes de operadora × 5 despesas = 1.500 bytes/operadora
+Redundância: ~330 KB desnecessários
+
+NORMALIZADO (Opção B):
+─────────────────────
+
+            ┌──────────────┐         ┌──────────────────────┐
+            │ OPERADORAS   │◄────────│ DESPESAS_CONSOLIDADAS│
+            │ 1.100 linhas │    FK   │      5.000 linhas    │
+            ├──────────────┤         ├──────────────────────┤
+            │ id (PK)      │         │ id (FK) ───────┐    │
+            │ cnpj (UNIQUE)│         │ operadora_id   │    │
+            │ razao_social │         │ trimestre      │    │
+            │ email        │         │ ano            │    │
+            │ uf           │         │ valor_despesas │    │
+            │ ... (20)     │         │ (5 campos)     │    │
+            └──────────────┘         └──────────────────────┘
+                   ▲                           │
+                   │        Referencia        │
+                   └───────────────────────────┘
+
+Benefício: Cada operadora stored UMA VEZ
+Espaço: 18% menor, Índices efetivos, Integridade garantida
+```
+
+---
+
+## 11. VIEWS DE ANÁLISE
+
+```
+VW_DESPESAS_POR_OPERADORA_PERIODO
+──────────────────────────────────
+Retorna: Agregações por operadora + período
+
+VW_DESPESAS_POR_UF
+──────────────────
+Retorna: Agregações por estado + modalidade
+
+VW_SERIE_TEMPORAL_DESPESAS [PostgreSQL]
+────────────────────────────────────────
+Retorna: Série temporal para tendências
+
+Todas acessam índices:
+├─ idx_trimestre_ano (crítico)
+├─ idx_operadora_id (JOINs)
+├─ idx_uf (filtros regionais)
+└─ idx_valor (ordenação)
+```
+
+---
+
+## 12. TRIGGERS (Apenas MySQL)
+
+```
+TRIGGER: trg_valida_trimestre_antes_insercao
+─────────────────────────────────────────────
+
+INSERT INTO despesas_consolidadas (..., trimestre=5, ...)
+    ↓
+BEFORE INSERT trigger executa
+    ↓
+IF trimestre NOT IN (1,2,3,4)
+    THEN ERROR "Trimestre deve ser 1, 2, 3 ou 4"
+    ↓
+INSERT BLOQUEADO ✗
+
+INSERT INTO despesas_consolidadas (..., trimestre=1, ...)
+    ↓
+Validação PASS ✓
+    ↓
+INSERT ACEITO
+```
+
+---
+
+**Visualização criada:** 29 de janeiro de 2025  
+**Status:** ✅ Pronto para referência visual
